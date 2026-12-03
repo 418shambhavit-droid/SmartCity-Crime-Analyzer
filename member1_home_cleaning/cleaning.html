@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schema &amp; Cleaning | Chicago Crime Tracker</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="cleaning.css">
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="cleaning-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Chicago Crime Tracker home">
+      <span class="brand-mark">C</span>
+      <span>Chicago Crime<br><small>&amp; Safety Tracker</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html">Dashboard</a>
+      <a href="../member2_database_querylab/database.html">Database</a>
+      <a href="../member2_database_querylab/query-lab.html">Query Lab</a>
+      <a class="active" aria-current="page" href="cleaning.html">Schema &amp; Cleaning</a>
+      <a href="../member3_fsd_visualisation/visualisation.html">Data Visualisation</a>
+      <a href="../member4_insights_about/insights.html">Insights</a>
+      <a href="../member3_fsd_visualisation/frontend-development.html">Frontend Development</a>
+      <a href="../member4_insights_about/about.html">About Project</a>
+    </nav>
+
+    <div class="site-search" data-base="../">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          class="site-search-input"
+          placeholder="Search pages, database, graphs, insights..."
+          autocomplete="off"
+          aria-label="Search website"
+        >
+      </div>
+      <div class="search-results"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">01 / DATA PREPARATION • MEMBER 1</p>
+      <h1>Clean data.<br><em>Clearer decisions.</em></h1>
+      <p class="lead">Before analysis begins, raw datasets must be inspected, cleaned, standardized and prepared. This section documents the data preparation workflow used in the Chicago crime and safety project.</p>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">Our source datasets</h2>
+          <p class="section-desc">Three public datasets provide crime incidents, community socioeconomic indicators and police station locations.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="panel">
+          <span class="pill">CRIME DATA</span>
+          <h3>Crimes – 2026</h3>
+          <p class="muted">Incident-level records with dates, locations, crime categories and outcomes.</p>
+          <strong>176,014 rows</strong>
+          <p class="muted">22 attributes in the original dataset</p>
+        </article>
+
+        <article class="panel">
+          <span class="pill">COMMUNITY DATA</span>
+          <h3>Socioeconomic Indicators</h3>
+          <p class="muted">Community-area indicators such as income, poverty and education.</p>
+          <strong>78 rows</strong>
+          <p class="muted">9 attributes in the original dataset</p>
+        </article>
+
+        <article class="panel">
+          <span class="pill">LOCATION DATA</span>
+          <h3>Police Stations</h3>
+          <p class="muted">Station details and geographic locations used for proximity analysis.</p>
+          <strong>23 rows</strong>
+          <p class="muted">8 attributes in the original dataset</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Data preparation pipeline</h2>
+      <p class="section-desc">Select each stage to view its role in preparing the datasets for database ingestion and exploratory analysis.</p>
+
+      <div class="pipeline" id="pipeline">
+        <button class="pipeline-step active" data-stage="0"><b>01</b><span>Load data</span></button>
+        <button class="pipeline-step" data-stage="1"><b>02</b><span>Inspect</span></button>
+        <button class="pipeline-step" data-stage="2"><b>03</b><span>Handle missing values</span></button>
+        <button class="pipeline-step" data-stage="3"><b>04</b><span>Remove duplicates</span></button>
+        <button class="pipeline-step" data-stage="4"><b>05</b><span>Standardize</span></button>
+        <button class="pipeline-step" data-stage="5"><b>06</b><span>Validate</span></button>
+      </div>
+
+      <div class="panel stage-detail">
+        <p class="eyebrow" id="stageNumber">STAGE 01</p>
+        <h3 id="stageTitle">Load the source datasets</h3>
+        <p id="stageDescription" class="muted">Import the three source files and preserve an untouched copy of each original dataset for comparison and reproducibility.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Dataset cleaning summary</h2>
+      <p class="section-desc">Summary counts recorded after preprocessing and validation.</p>
+
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Original rows</th>
+              <th>Cleaned rows</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Crimes – 2026</td>
+              <td>176,014</td>
+              <td>175,657</td>
+              <td>357 removed</td>
+            </tr>
+            <tr>
+              <td>Socioeconomic indicators</td>
+              <td>78</td>
+              <td>77</td>
+              <td>1 removed</td>
+            </tr>
+            <tr>
+              <td>Police stations</td>
+              <td>23</td>
+              <td>22</td>
+              <td>1 removed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="notice">Removed records reflect duplicate case entries, incomplete geographic or community-area fields, and non-district summary rows filtered during preprocessing.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Chicago Crime &amp; Safety Tracker • Member 1</span>
+    <a href="../index.html">Back to Dashboard ↑</a>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="../script.js"></script>
+  <script src="cleaning.js"></script>
+</body>
+</html>

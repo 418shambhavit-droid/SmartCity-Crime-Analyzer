@@ -1,0 +1,737 @@
+
+/* =========================================
+   CITY CRIME & SAFETY TRACKER
+   SHARED FRONTEND STYLES
+========================================= */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Page entrance animation */
+body {
+    animation: pageFade 0.7s ease both;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   GLOBAL SEARCH BAR
+========================================= */
+
+.site-search {
+    width: min(700px, 90%);
+    margin: 24px auto;
+    position: relative;
+    z-index: 20;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #dedede;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #b77936;
+    box-shadow: 0 0 0 4px rgba(183,121,54,0.12);
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #222;
+}
+
+.search-icon {
+    font-size: 19px;
+    color: #8b6b48;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    overflow: hidden;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result {
+    display: block;
+    padding: 13px 17px;
+    color: #252525;
+    text-decoration: none;
+    border-bottom: 1px solid #eeeeee;
+    transition: background 0.2s ease;
+}
+
+.search-result:hover {
+    background: #f7f1e9;
+}
+
+.search-result strong {
+    display: block;
+    font-size: 14px;
+}
+
+.search-result small {
+    color: #777;
+}
+
+.no-results {
+    padding: 16px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   CARD HOVER ANIMATIONS
+========================================= */
+
+.card,
+.stat-card,
+.module-card,
+.graph-card,
+.insight-card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover,
+.stat-card:hover,
+.module-card:hover,
+.graph-card:hover,
+.insight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.10);
+}
+
+/* Buttons */
+button,
+.btn {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Navigation links */
+nav a {
+    transition: color 0.25s ease;
+}
+
+/* Images */
+img {
+    transition: transform 0.4s ease;
+}
+
+.graph-card img:hover {
+    transform: scale(1.025);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* Hero section entrance */
+.hero h1 {
+    animation: heroText 0.9s ease both;
+}
+
+.hero p {
+    animation: heroText 1.1s ease both;
+}
+
+.hero .btn,
+.hero button {
+    animation: heroText 1.3s ease both;
+}
+
+@keyframes heroText {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gentle image hover */
+.graph-card img,
+.dataset-card img {
+    transition: transform 0.4s ease;
+}
+
+.graph-card:hover img,
+.dataset-card:hover img {
+    transform: scale(1.03);
+}
+
+/* Active search focus */
+.search-box:focus-within {
+    transform: translateY(-2px);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #9b6b3d;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.back-to-top.show {
+    display: block;
+}
+
+
+/* =========================================================
+   TACTICAL COMMAND DARK — GLOBAL THEME OVERRIDES
+   Applied after each page stylesheet on all 8 pages.
+========================================================= */
+
+:root {
+  color-scheme: dark;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --paper: #0F172A;
+  --white: #1E293B;
+  --line: #334155;
+  --rust: #3B82F6;
+  --rust-dark: #2563EB;
+  --sage: #1E293B;
+  --dark: #1E293B;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --success: #10B981;
+}
+
+html, body {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+body, main, section, header, footer {
+  color: #F8FAFC;
+}
+
+.site-header {
+  background: rgba(15, 23, 42, .96) !important;
+  border-bottom: 1px solid #334155 !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+}
+
+.brand, .brand small, .main-nav a,
+.site-footer, .site-footer a {
+  color: #F8FAFC !important;
+}
+
+.brand small, .muted, .lead, .section-desc,
+.page-hero .lead, .site-footer {
+  color: #94A3B8 !important;
+}
+
+.brand-mark, .art-center, .btn-primary,
+.btn-small, .fd-button, .fd-action,
+.fd-button-row button, .filter-btn.active,
+.filter-btn:hover {
+  background: #3B82F6 !important;
+  color: #F8FAFC !important;
+}
+
+.main-nav a:hover, .main-nav a.active {
+  color: #60A5FA !important;
+  border-color: #3B82F6 !important;
+}
+
+.menu-toggle {
+  color: #F8FAFC !important;
+}
+
+.home-hero, .page-hero, .content-section,
+.section-wrap, .fd-section, .visualisation-section {
+  background: transparent;
+}
+
+.home-hero h1, .page-hero h1, h1, h2, h3, h4,
+.section-title, .graph-category-title,
+.fd-section h2, .team-heading {
+  color: #F8FAFC !important;
+}
+
+.eyebrow, .module-no, .module-icon, .card-link,
+.text-link, .graph-caption small, .subject-number,
+.dataset-number, .team-card span {
+  color: #60A5FA !important;
+}
+
+.home-hero h1 em, .page-hero h1 em,
+.visualisation-page .page-hero h1 em,
+.insights-page .page-hero h1 em,
+.fd-hero h1 em {
+  color: #60A5FA !important;
+}
+
+.panel, .module-card, .graph-card, .tech-card,
+.demo-card, .fd-card, .concept-card, .team-card,
+.recommendation-list article, .dataset-item,
+.about-overview-grid .panel, .subject-card,
+.workflow div, .technology-list span,
+.result-panel, .concept-card, .metric-card {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+}
+
+.module-card p, .fd-card p, .graph-caption p,
+.graph-caption small, .recommendation-list p,
+.dataset-item p, .subject-card p, .about-overview-grid .panel p,
+.team-card p, .detail-text, .fd-description,
+.responsive-section > p:not(.eyebrow) {
+  color: #94A3B8 !important;
+}
+
+.stats-strip, .about-panel, .project-information,
+.closing-band, .interactive-section, .technology-section {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+}
+
+.stats-strip span, .about-panel .muted,
+.about-details span, .project-details span {
+  color: #94A3B8 !important;
+}
+
+.stats-strip strong, .metric-card strong {
+  color: #60A5FA !important;
+}
+
+.data-table, .data-table tbody, .data-table tr,
+.data-table td, .data-table th,
+table {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.data-table th, table th {
+  background: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+input, textarea, select,
+.search-box, .search-box input,
+.site-search input, .graph-search-box input,
+.search-wrap input {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+.search-results {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+}
+
+.search-result {
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+.search-result:hover {
+  background: #334155 !important;
+}
+
+.search-result small, .no-results {
+  color: #94A3B8 !important;
+}
+
+.code-block, pre, code, .sql-editor,
+.query-editor, .editor-panel {
+  background: #0B1220 !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+
+.run-btn, .copy-btn, .clear-btn,
+button.primary, .btn-primary {
+  background: #3B82F6 !important;
+  color: #F8FAFC !important;
+}
+
+button, .btn, .filter-btn {
+  transition: background .2s ease, color .2s ease,
+              border-color .2s ease, transform .2s ease;
+}
+
+button:hover, .btn:hover, .module-card:hover,
+.graph-card:hover, .fd-card:hover {
+  border-color: #3B82F6 !important;
+}
+
+.notice {
+  background: rgba(245,158,11,.12) !important;
+  color: #FCD34D !important;
+  border-left-color: #F59E0B !important;
+}
+
+.pill {
+  background: rgba(59,130,246,.16) !important;
+  color: #93C5FD !important;
+}
+
+.metric-card span {
+  color: #93C5FD !important;
+}
+
+.metric-card small {
+  color: #CBD5E1 !important;
+}
+
+.color-box, .color-demo {
+  color: #0F172A !important;
+}
+
+.graph-image {
+  background: #F8FAFC !important;
+}
+
+.graph-modal {
+  background: rgba(2, 6, 23, .96) !important;
+}
+
+.graph-modal-close {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border: 1px solid #475569 !important;
+}
+
+.back-to-top {
+  background: #3B82F6 !important;
+  color: #F8FAFC !important;
+}
+
+.site-footer {
+  border-top-color: #334155 !important;
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    background: #0F172A !important;
+  }
+}
+
+/* Status colours for meaningful analytical indicators */
+.status-danger, .severity-high { color: #EF4444 !important; }
+.status-warning, .severity-medium { color: #F59E0B !important; }
+.status-success, .severity-low, .resolved { color: #10B981 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* SHORTER HEADER SEARCH BAR */
+
+.site-header .site-search {
+    width: 300px;
+    max-width: 25vw;
+    flex: 0 1 300px;
+    margin: 0 25px 0 auto;
+}
+
+.site-header .search-box {
+    width: 100%;
+    padding: 10px 14px;
+    min-height: 44px;
+}
+
+.site-header .search-box input {
+    font-size: 14px;
+}
+
+/* Responsive search bar */
+@media (max-width: 1100px) {
+    .site-header .site-search {
+        width: 250px;
+        max-width: 30vw;
+        margin-right: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-header .site-search {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+        margin: 12px 0;
+    }
+}
+
+
+
+/* =========================================================
+   TACTICAL COMMAND DARK — SHARED THEME OVERRIDES
+   Applied consistently across all project pages
+========================================================= */
+:root {
+  --ink:#F8FAFC; --muted:#94A3B8; --paper:#0F172A; --white:#1E293B;
+  --line:#334155; --rust:#60A5FA; --rust-dark:#3B82F6; --sage:#172554; --dark:#1E293B;
+  --bg:#0F172A; --surface:#1E293B; --border:#334155; --blue:#3B82F6;
+  --red:#DC2626; --amber:#D97706; --green:#059669;
+}
+html,body { background:#0F172A !important; color:#F8FAFC !important; }
+body { font-family:Inter,"Segoe UI",Arial,sans-serif; }
+h1,h2,h3,.section-title { color:#F8FAFC; }
+p,.muted,.section-desc { color:#94A3B8; }
+.site-header {
+  position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:12px clamp(16px,3vw,42px)!important;
+  background:rgba(15,23,42,.97)!important;border-bottom:1px solid #334155!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);backdrop-filter:blur(14px);
+}
+.brand,.brand span:last-child { color:#F8FAFC!important; }
+.brand small { color:#94A3B8!important; }
+.brand-mark { background:#3B82F6!important;color:white!important; }
+.main-nav { gap:clamp(7px,1vw,15px)!important; }
+.main-nav a { color:#CBD5E1!important;font-size:.78rem!important;white-space:nowrap; }
+.main-nav a:hover,.main-nav a.active { color:#60A5FA!important;border-color:#3B82F6!important; }
+.page-hero,.content-section,.section-wrap,main { background:#0F172A!important;color:#F8FAFC!important; }
+.page-hero {
+  max-width:none!important;margin:0!important;
+  padding:62px max(5%,calc((100% - 1160px)/2)) 48px!important;
+  background:radial-gradient(ellipse at 80% 10%,rgba(59,130,246,.15),transparent 38%),linear-gradient(135deg,#111D33,#0F172A)!important;
+  border-bottom:1px solid #26364D;
+}
+.page-hero h1,.home-hero h1 { color:#F8FAFC!important;font-family:Georgia,serif!important; }
+.page-hero h1 em,.home-hero h1 em { color:#60A5FA!important; }
+.eyebrow { color:#60A5FA!important; }
+.lead { color:#A5B4C7!important; }
+.content-section,.section-wrap { max-width:1240px!important;padding:42px 5%!important; }
+.panel,.module-card,.graph-card,.tech-card,.demo-card,.insight-card,.dataset-card,.team-card,.schema-card,.stat-card {
+  background:#1E293B!important;color:#F8FAFC!important;border:1px solid #334155!important;border-radius:13px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.panel h3,.module-card h3,.graph-card h3,.tech-card h3,.demo-card h3,.team-card h3 { color:#F8FAFC!important; }
+.panel p,.module-card p,.graph-card p,.tech-card p,.demo-card p,.team-card p { color:#A5B4C7!important; }
+.panel:hover,.module-card:hover,.graph-card:hover,.tech-card:hover,.demo-card:hover,.team-card:hover {
+  transform:translateY(-4px);border-color:#3B82F6!important;box-shadow:0 14px 30px rgba(0,0,0,.25);
+}
+.section-title,.section-heading h2 { color:#F8FAFC!important;font-family:Georgia,serif!important;font-weight:400!important; }
+.section-desc,.section-heading>p { color:#94A3B8!important; }
+.btn,.btn-small,.filter-btn.active,.filter-btn:hover { background:#2563EB!important;color:#fff!important;border-color:#3B82F6!important; }
+.filter-btn { background:#1E293B!important;color:#CBD5E1!important;border:1px solid #475569!important; }
+input,select,textarea { background:#111C30!important;color:#F8FAFC!important;border:1px solid #475569!important;border-radius:8px; }
+input::placeholder,textarea::placeholder { color:#94A3B8!important; }
+.site-search { max-width:260px!important; }
+.site-search .search-box { background:#111C30!important;border:1px solid #475569!important;border-radius:10px!important; }
+.site-search input { background:transparent!important;border:0!important;color:#F8FAFC!important; }
+.site-search .search-results { background:#1E293B!important;border:1px solid #475569!important; }
+.site-search .search-result { color:#F8FAFC!important;border-bottom:1px solid #334155!important; }
+.site-search .search-result:hover { background:#26364D!important; }
+table,.data-table { background:#1E293B!important;color:#CBD5E1!important; }
+table th,.data-table th { background:#26364D!important;color:#F8FAFC!important; }
+table td,.data-table td { border-color:#334155!important;color:#CBD5E1!important; }
+.site-footer { background:#080F1E!important;color:#94A3B8!important;border-top:1px solid #334155!important; }
+.site-footer a { color:#60A5FA!important; }
+.back-to-top { background:#2563EB!important;color:white!important;border:1px solid #60A5FA!important; }
+@media(max-width:1100px) {
+  .site-header { flex-wrap:wrap; }
+  .main-nav { order:3;width:100%;justify-content:center;flex-wrap:wrap; }
+}
+@media(max-width:760px) {
+  .site-header { gap:10px; }
+  .menu-toggle { display:block!important;color:#F8FAFC!important;background:#1E293B!important;border:1px solid #334155!important; }
+  .main-nav { display:none!important;flex-direction:column;align-items:stretch;width:100%;order:4; }
+  .main-nav.open { display:flex!important; }
+  .main-nav a { padding:10px 4px!important;border-bottom:1px solid #26364D!important; }
+  .site-search { max-width:none!important;width:100%!important;order:5; }
+  .grid-2,.grid-3,.grid-4,.module-grid { grid-template-columns:1fr!important; }
+}
+
+
+/* =========================================================
+   FINAL RELEASE PATCH — remove legacy light surfaces
+   Loaded last on every page. Do not add page-local light
+   background declarations after this stylesheet.
+========================================================= */
+html, body { background-color:#0F172A !important; color:#F8FAFC !important; }
+body:not(.dashboard-page) main,
+body:not(.dashboard-page) main > section,
+body:not(.dashboard-page) .content-section,
+body:not(.dashboard-page) .fd-section,
+body:not(.dashboard-page) .section-wrap { background-color:#0F172A !important; }
+
+/* Legacy hero selectors that previously retained cream backgrounds */
+.frontend-development-page .fd-hero,
+.fd-hero,
+.visualisation-page .page-hero,
+.insights-page .page-hero,
+.cleaning-page .page-hero,
+.database-page .page-hero,
+.querylab-page .page-hero,
+.about-page .page-hero {
+  background:
+    radial-gradient(ellipse at 82% 15%,rgba(59,130,246,.16),transparent 38%),
+    linear-gradient(135deg,#111D33 0%,#0F172A 65%,#101B30 100%) !important;
+  color:#F8FAFC !important;
+  border-bottom:1px solid #334155 !important;
+}
+.fd-hero h1, .fd-hero h1 em,
+.frontend-development-page .fd-hero h1,
+.frontend-development-page .fd-hero h1 em { color:#F8FAFC !important; }
+.fd-hero h1 em, .frontend-development-page .fd-hero h1 em { color:#60A5FA !important; }
+.fd-hero p, .fd-hero .lead, .frontend-development-page .fd-hero p:not(.eyebrow) {
+  color:#A5B4C7 !important;
+}
+
+/* Every common card type used by member pages */
+.fd-card, .frontend-development-page .fd-card,
+.tech-card, .demo-card, .workflow-card,
+.cleaning-stage, .pipeline-step, .dataset-card,
+.database-card, .schema-card, .query-card,
+.query-preset, .result-panel, .recommendation-list article,
+.insight-card, .metric-card, .about-panel, .team-card,
+.subject-card, .dataset-item {
+  background:#1E293B !important;
+  color:#F8FAFC !important;
+  border:1px solid #334155 !important;
+}
+.fd-card h3, .fd-card h4, .fd-card strong,
+.tech-card h3, .demo-card h3,
+.cleaning-stage h3, .pipeline-step h3,
+.dataset-card h3, .database-card h3, .schema-card h3,
+.query-card h3, .query-preset, .result-panel h3,
+.recommendation-list article h3, .insight-card h3,
+.metric-card strong, .about-panel h2, .team-card h3,
+.subject-card h3, .dataset-item h3 {
+  color:#F8FAFC !important;
+}
+.fd-card p, .fd-card small, .tech-card p, .demo-card p,
+.cleaning-stage p, .pipeline-step p, .dataset-card p,
+.database-card p, .schema-card p, .query-card p,
+.result-panel p, .recommendation-list article p,
+.insight-card p, .about-panel p, .team-card p,
+.subject-card p, .dataset-item p {
+  color:#A5B4C7 !important;
+}
+
+/* Form controls, query editor and data table surfaces */
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  background:#111C30 !important; color:#F8FAFC !important;
+  border:1px solid #475569 !important;
+}
+pre, code, .sql-editor, #sqlEditor, .editor-area {
+  background:#0B1220 !important; color:#BFDBFE !important;
+  border-color:#334155 !important;
+}
+table, .data-table, .table-wrap { background:#1E293B !important; color:#CBD5E1 !important; }
+table th, .data-table th { background:#26364D !important; color:#F8FAFC !important; }
+table td, .data-table td { color:#CBD5E1 !important; border-color:#334155 !important; }
+
+/* Header must keep all eight links usable and avoid clipping */
+.site-header { min-width:0; }
+.main-nav { min-width:0; }
+.site-header .site-search { flex:0 1 245px; min-width:175px; }
+@media(max-width:1250px) {
+  .site-header { display:flex !important; flex-wrap:wrap !important; }
+  .brand { flex:0 0 auto; }
+  .site-header .site-search { margin-left:auto; max-width:280px !important; }
+  .main-nav { order:3; flex:1 0 100%; justify-content:center !important; }
+}
+@media(max-width:760px) {
+  .site-header { display:flex !important; }
+  .main-nav { display:none !important; }
+  .main-nav.open { display:flex !important; flex-direction:column; align-items:stretch; }
+  .site-header .site-search { flex:1 0 100%; max-width:none !important; }
+}
+
+/* Avoid hidden dark text during page entrance/fade effects */
+.fd-hero, .fd-section, .about-page .page-hero,
+.insights-page .page-hero { opacity:1 !important; visibility:visible !important; }

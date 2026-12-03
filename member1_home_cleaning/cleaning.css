@@ -1,0 +1,71 @@
+/* MEMBER 1 — SCHEMA & CLEANING */
+.cleaning-page .page-hero {
+  background: linear-gradient(110deg, #e7ebe3, #f5f4ef 70%);
+  max-width: none;
+  padding-left: max(5%, calc((100% - 1050px) / 2));
+  padding-right: 5%;
+}
+
+.cleaning-page .page-hero h1 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.pipeline-step {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 14px 10px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  min-height: 85px;
+}
+
+.pipeline-step b {
+  display: block;
+  color: var(--rust);
+  font-size: .7rem;
+  margin-bottom: 10px;
+}
+
+.pipeline-step span {
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.pipeline-step.active {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+
+.pipeline-step.active b {
+  color: #e0b99f;
+}
+
+.stage-detail {
+  min-height: 170px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .pipeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pipeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
