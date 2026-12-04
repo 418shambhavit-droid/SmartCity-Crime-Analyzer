@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Project | City Crime & Safety Tracker</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="insights.css">
+    <link rel="stylesheet" href="../assets/global.css">
+</head>
+
+<body class="insights-page about-page">
+
+<!-- NAVIGATION -->
+
+<header class="site-header">
+
+    <a class="brand" href="../index.html">
+        <span class="brand-mark">C</span>
+        <span>City Crime<br>
+            <small>& Safety Tracker</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../member2_database_querylab/database.html">Database</a>
+    <a href="../member2_database_querylab/query-lab.html">Query Lab</a>
+    <a href="../member1_home_cleaning/cleaning.html">Schema &amp; Cleaning</a>
+    <a href="../member3_fsd_visualisation/visualisation.html">Data Visualisation</a>
+    <a href="insights.html">Insights</a>
+    <a href="../member3_fsd_visualisation/frontend-development.html">Frontend Development</a>
+    <a class="active" aria-current="page" href="about.html">About Project</a>
+  </nav>
+
+    <div class="site-search" data-base="../">
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+            type="search"
+            class="site-search-input"
+            placeholder="Search pages, database, graphs, insights..."
+            autocomplete="off"
+            aria-label="Search website"
+        >
+    </div>
+
+    <div class="search-results"></div>
+</div>
+
+</header>
+
+
+<section class="content-section" id="contact">
+  <p class="eyebrow">10 / CONTACT &amp; FEEDBACK</p>
+  <h2 class="section-title">Get in touch with the team</h2>
+  <p class="section-desc">Have a question about the dataset, database schema, or visualisations? Reach out or submit feedback below.</p>
+
+  <div class="contact-grid">
+    <!-- Contact Info -->
+    <article class="panel contact-info">
+      <h3>Contact Information</h3>
+      <p><b>Institution:</b> MIT Vishwaprayag University, Solapur, Maharashtra</p>
+      <p><b>Department:</b> B.Tech CSE (Artificial Intelligence &amp; Machine Learning)</p>
+      <p><b>Project Email:</b> <a href="mailto:418shambhavit@gmail.com">418shambhavit@gmail.com</a></p>
+      <p><b>GitHub Repository:</b> <a href="https://github.com/418shambhavit-droid/SmartCity-Crime-Analyzer" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+      <p class="muted" style="margin-top: 14px; font-size: 0.85rem;">
+        Academic project submitted for Semester III (EDADV, DBMS &amp; FSD).
+      </p>
+    </article>
+
+    <!-- Feedback Form -->
+    <article class="panel contact-form-card">
+      <h3>Send Feedback / Query</h3>
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="senderName">Full Name *</label>
+          <input type="text" id="senderName" name="senderName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="senderEmail">Email Address *</label>
+          <input type="email" id="senderEmail" name="senderEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="queryTopic">Topic</label>
+          <select id="queryTopic" name="queryTopic">
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Dataset & Cleaning">Dataset &amp; Cleaning (EDADV)</option>
+            <option value="Database & SQL">Database &amp; SQL (DBMS)</option>
+            <option value="Frontend & UI">Frontend &amp; UI (FSD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="senderMessage">Message *</label>
+          <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Write your feedback or question..." required></textarea>
+        </div>
+        <button type="submit" class="filter-btn active" style="width: 100%; padding: 12px;">Submit Feedback</button>
+        <p id="formFeedback" style="margin-top: 12px; font-size: 0.88rem; display: none;"></p>
+      </form>
+    </article>
+  </div>
+</section>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="page-hero about-hero">
+
+        <p class="eyebrow">ABOUT OUR PROJECT • GROUP WORK</p>
+
+        <h1>Behind the data.<br>
+            <em>Our project story.</em>
+        </h1>
+
+        <p class="lead">
+            City Crime & Safety Tracker is an integrated academic
+            project that combines data analytics, database
+            management and frontend development to understand
+            crime patterns and community safety in Chicago.
+        </p>
+
+    </section>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="content-section">
+
+        <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+
+        <h2 class="section-title">What is this project about?</h2>
+
+        <p class="section-desc">
+            Our project focuses on analyzing Chicago crime records
+            alongside socioeconomic indicators and police station
+            locations. By combining these datasets, we explore
+            crime patterns, community-level differences and
+            geographical relationships.
+        </p>
+
+        <div class="about-overview-grid">
+
+            <article class="panel">
+                <h3>Our Objective</h3>
+                <p>
+                    To transform raw public datasets into
+                    meaningful information through data cleaning,
+                    database organization, analysis and
+                    interactive visualisation.
+                </p>
+            </article>
+
+            <article class="panel">
+                <h3>Our Approach</h3>
+                <p>
+                    We use three connected areas of work:
+                    Exploratory Data Analytics, Database
+                    Management Systems and Full Stack Development.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECT INTEGRATION -->
+
+    <section class="content-section subject-section">
+
+        <p class="eyebrow">02 / SUBJECT INTEGRATION</p>
+
+        <h2 class="section-title">Three subjects. One solution.</h2>
+
+        <div class="grid-3">
+
+            <article class="panel subject-card">
+                <span class="subject-number">01</span>
+                <h3>EDADV</h3>
+                <h4>Exploratory Data Analytics</h4>
+                <p>
+                    Data exploration, cleaning, statistical
+                    analysis, visualisation and interpretation
+                    of crime patterns.
+                </p>
+            </article>
+
+            <article class="panel subject-card">
+                <span class="subject-number">02</span>
+                <h3>DBMS</h3>
+                <h4>Database Management Systems</h4>
+                <p>
+                    Database design, relational tables,
+                    primary and foreign keys, SQL queries
+                    and data retrieval.
+                </p>
+            </article>
+
+            <article class="panel subject-card">
+                <span class="subject-number">03</span>
+                <h3>FSD</h3>
+                <h4>Full Stack Development</h4>
+                <p>
+                    Website development using HTML, CSS,
+                    Tailwind CSS and JavaScript, with
+                    backend integration.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- DATASETS -->
+
+    <section class="content-section">
+
+        <p class="eyebrow">03 / DATA SOURCES</p>
+
+        <h2 class="section-title">Datasets used</h2>
+
+        <p class="section-desc">
+            The project combines three datasets from the
+            Chicago Data Portal.
+        </p>
+
+        <div class="dataset-list">
+
+            <article class="dataset-item">
+                <span class="dataset-number">01</span>
+                <div>
+                    <h3>Crimes – 2026</h3>
+                    <p>
+                        Contains crime incident information,
+                        including dates, locations and
+                        reported crime types.
+                    </p>
+                    <strong>176,014 rows • 22 attributes</strong>
+                </div>
+            </article>
+
+            <article class="dataset-item">
+                <span class="dataset-number">02</span>
+                <div>
+                    <h3>Census Data – Selected Socioeconomic Indicators</h3>
+                    <p>
+                        Provides community-level socioeconomic
+                        information such as income, poverty
+                        and education indicators.
+                    </p>
+                    <strong>78 rows • 9 attributes</strong>
+                </div>
+            </article>
+
+            <article class="dataset-item">
+                <span class="dataset-number">03</span>
+                <div>
+                    <h3>Police Stations</h3>
+                    <p>
+                        Contains police station details
+                        and geographical locations used
+                        in proximity analysis.
+                    </p>
+                    <strong>23 rows • 8 attributes</strong>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+
+    <section class="content-section technology-section">
+
+        <p class="eyebrow">04 / TOOLS & TECHNOLOGIES</p>
+
+        <h2 class="section-title">Tools we worked with</h2>
+
+        <div class="technology-list">
+
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+            <span>PostgreSQL</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Tailwind CSS</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>VS Code</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEAM -->
+
+    <section class="content-section team-section">
+
+        <p class="eyebrow">05 / OUR TEAM</p>
+
+        <h2 class="section-title">Meet the team</h2>
+
+        <p class="section-desc">
+            Four members working together to develop
+            an integrated data analytics and web platform.
+        </p>
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <span>01</span>
+                <h3>Shambhavi Terdal</h3>
+                <p>Project Team Member</p>
+            </div>
+
+            <div class="team-card">
+                <span>02</span>
+                <h3>Rida Satkhed</h3>
+                <p>Project Team Member</p>
+            </div>
+
+            <div class="team-card">
+                <span>03</span>
+                <h3>Arjun Balgaonkar</h3>
+                <p>Project Team Member</p>
+            </div>
+
+            <div class="team-card">
+                <span>04</span>
+                <h3>Vedantraj Navale</h3>
+                <p>Project Team Member</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <section class="content-section">
+  <div class="about-panel">
+    <p class="eyebrow">PROJECT INFORMATION</p>
+    <h2>Chicago Crime &amp; Safety Tracker</h2>
+    <div class="about-details">
+      <p><b>Institution</b><span>MIT Vishwaprayag University, Solapur</span></p>
+      <p><b>Programme</b><span>B.Tech CSE (AI &amp; ML)</span></p>
+      <p><b>Subjects</b><span>EDADV, DBMS, and FSD</span></p>
+      <p>
+        <b>Faculty Guides</b>
+        <span>
+          1) Prof. Kalicharan Prajapati (EDADV)<br>
+          2) Prof. Vedika Agarwal (FSD)<br>
+          3) Dr. Preeti Baligar (DBMS)
+        </span>
+      </p>
+      <p><b>Submission Date</b><span>3 December 2026</span></p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ACKNOWLEDGEMENT -->
+
+    <section class="content-section acknowledgement">
+
+        <p class="eyebrow">06 / ACKNOWLEDGEMENT</p>
+
+        <h2>Thank you</h2>
+
+        <p>
+            We express our gratitude to our faculty guide,
+            Prof. Kalicharan Prajapati,Vedika Agarwal and Dr. Preeti Baligar for guidance and support
+            throughout this project. We also acknowledge the
+            Chicago Data Portal for providing public datasets
+            that made this analysis possible.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <span>City Crime & Safety Tracker • Chicago 2026</span>
+
+    <a href="../index.html">Back to main homepage ↑</a>
+
+</footer>
+
+
+<script src="../script.js"></script>
+<script src="insights.js"></script>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .contact-info p {
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  .contact-info a {
+    color: #60a5fa;
+    text-decoration: none;
+  }
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+  @media (max-width: 780px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("formFeedback");
+    if (!form || !feedback) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const message = document.getElementById("senderMessage").value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      feedback.style.display = "block";
+
+      if (!name || !email || !message) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Please fill in all required fields (*).";
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      feedback.style.color = "#4ade80";
+      feedback.textContent = `Thank you, ${name}! Your feedback has been recorded.`;
+      form.reset();
+    });
+  });
+</script>
+
+</body>
+</html>
