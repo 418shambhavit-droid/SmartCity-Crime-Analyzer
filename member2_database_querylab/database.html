@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database | Chicago Crime Tracker</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="database.css">
+  <link rel="stylesheet" href="../assets/global.css">
+  <style>
+    .er-diagram-wrap {
+      background: #17211d;
+      border: 1px solid #3a4a43;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+    .er-diagram-wrap svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .query-output-box {
+      margin-top: 18px;
+      background: #17211d;
+      border: 1px solid #3a4a43;
+      border-radius: 8px;
+      padding: 16px;
+      color: #e7eee8;
+    }
+    .query-output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: #b8c4bb;
+    }
+    .query-output-box table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .query-output-box th,
+    .query-output-box td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid #2e3d37;
+    }
+    .query-output-box th {
+      color: #e09f7d;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="database-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Chicago Crime Tracker home">
+      <span class="brand-mark">C</span>
+      <span>Chicago Crime<br><small>&amp; Safety Tracker</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html">Dashboard</a>
+      <a class="active" aria-current="page" href="database.html">Database</a>
+      <a href="query-lab.html">Query Lab</a>
+      <a href="../member1_home_cleaning/cleaning.html">Schema &amp; Cleaning</a>
+      <a href="../member3_fsd_visualisation/visualisation.html">Data Visualisation</a>
+      <a href="../member4_insights_about/insights.html">Insights</a>
+      <a href="../member3_fsd_visualisation/frontend-development.html">Frontend Development</a>
+      <a href="../member4_insights_about/about.html">About Project</a>
+    </nav>
+
+    <div class="site-search" data-base="../">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          class="site-search-input"
+          placeholder="Search pages, database, graphs, insights..."
+          autocomplete="off"
+          aria-label="Search website"
+        >
+      </div>
+      <div class="search-results"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">02 / DATABASE MANAGEMENT • MEMBER 2 (ARJUN BALGAONKAR)</p>
+      <h1>Structured data.<br><em>Connected knowledge.</em></h1>
+      <p class="lead">The database layer organizes 175,657 cleaned Chicago crime records, 77 community areas, and 22 police stations into a normalized PostgreSQL relational schema.</p>
+    </section>
+
+    <!-- 1. ER DIAGRAM -->
+    <section class="content-section">
+      <h2 class="section-title">Entity-Relationship (ER) Diagram</h2>
+      <p class="section-desc">Star-schema relational design linking the central <code>Crime_Incidents</code> fact table to three normalized reference tables via foreign keys.</p>
+
+      <div class="er-diagram-wrap" role="img" aria-label="ER Diagram showing Crime_Incidents linked to Community_Areas, Police_Stations, and Crime_Classifications">
+        <svg viewBox="0 0 920 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+          <!-- Connection Lines -->
+          <!-- Community_Areas -> Crime_Incidents -->
+          <line x1="230" y1="75" x2="345" y2="155" stroke="#c85a32" stroke-width="2.5"/>
+          <text x="242" y="68" fill="#dce9dd" font-size="12" font-weight="bold">1</text>
+          <text x="325" y="148" fill="#dce9dd" font-size="12" font-weight="bold">N</text>
+
+          <!-- Police_Stations -> Crime_Incidents -->
+          <line x1="230" y1="275" x2="345" y2="215" stroke="#c85a32" stroke-width="2.5"/>
+          <text x="242" y="292" fill="#dce9dd" font-size="12" font-weight="bold">1</text>
+          <text x="325" y="232" fill="#dce9dd" font-size="12" font-weight="bold">N</text>
+
+          <!-- Crime_Classifications -> Crime_Incidents -->
+          <line x1="690" y1="180" x2="585" y2="180" stroke="#c85a32" stroke-width="2.5"/>
+          <text x="672" y="170" fill="#dce9dd" font-size="12" font-weight="bold">1</text>
+          <text x="595" y="170" fill="#dce9dd" font-size="12" font-weight="bold">N</text>
+
+          <!-- Box 1: Community_Areas -->
+          <rect x="20" y="20" width="210" height="135" rx="8" fill="#202b27" stroke="#506057" stroke-width="1.5"/>
+          <rect x="20" y="20" width="210" height="32" rx="8" fill="#2f3f39"/>
+          <text x="34" y="41" fill="#ffffff" font-size="13" font-weight="bold">Community_Areas</text>
+          <text x="34" y="72" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">PK community_area_id</text>
+          <text x="34" y="94" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   area_name</text>
+          <text x="34" y="116" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   hardship_index</text>
+          <text x="34" y="138" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   per_capita_income</text>
+
+          <!-- Box 2: Police_Stations -->
+          <rect x="20" y="205" width="210" height="135" rx="8" fill="#202b27" stroke="#506057" stroke-width="1.5"/>
+          <rect x="20" y="205" width="210" height="32" rx="8" fill="#2f3f39"/>
+          <text x="34" y="226" fill="#ffffff" font-size="13" font-weight="bold">Police_Stations</text>
+          <text x="34" y="257" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">PK station_id</text>
+          <text x="34" y="279" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   station_name</text>
+          <text x="34" y="301" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   latitude</text>
+          <text x="34" y="323" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   longitude</text>
+
+          <!-- Box 3: Crime_Incidents (Center Fact Table) -->
+          <rect x="345" y="75" width="240" height="210" rx="8" fill="#202b27" stroke="#c85a32" stroke-width="2.5"/>
+          <rect x="345" y="75" width="240" height="34" rx="8" fill="#c85a32"/>
+          <text x="360" y="97" fill="#ffffff" font-size="13" font-weight="bold">Crime_Incidents (FACT)</text>
+          <text x="360" y="128" fill="#f3c6a5" font-size="12" font-family="Consolas, monospace">PK case_number</text>
+          <text x="360" y="150" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">FK community_area_id</text>
+          <text x="360" y="172" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">FK station_id</text>
+          <text x="360" y="194" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">FK crime_type_id</text>
+          <text x="360" y="216" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   incident_date</text>
+          <text x="360" y="238" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   arrest (BOOLEAN)</text>
+          <text x="360" y="260" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   domestic (BOOLEAN)</text>
+
+          <!-- Box 4: Crime_Classifications -->
+          <rect x="690" y="110" width="210" height="135" rx="8" fill="#202b27" stroke="#506057" stroke-width="1.5"/>
+          <rect x="690" y="110" width="210" height="32" rx="8" fill="#2f3f39"/>
+          <text x="704" y="131" fill="#ffffff" font-size="13" font-weight="bold">Crime_Classifications</text>
+          <text x="704" y="162" fill="#e09f7d" font-size="12" font-family="Consolas, monospace">PK crime_type_id</text>
+          <text x="704" y="184" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   primary_type</text>
+          <text x="704" y="206" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   description</text>
+          <text x="704" y="228" fill="#dce9dd" font-size="12" font-family="Consolas, monospace">   crime_category</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. RELATIONAL SCHEMA -->
+    <section class="content-section">
+      <h2 class="section-title">Relational database schema</h2>
+      <p class="section-desc">Each table enforces primary key uniqueness and foreign key referential integrity across all records.</p>
+
+      <div class="schema-grid">
+        <article class="schema-card">
+          <span class="pill">REFERENCE TABLE</span>
+          <h3>Community_Areas</h3>
+          <p>community_area_id <b>PK</b></p>
+          <p>area_name</p>
+          <p>hardship_index</p>
+          <p>per_capita_income</p>
+        </article>
+
+        <article class="schema-card">
+          <span class="pill">REFERENCE TABLE</span>
+          <h3>Police_Stations</h3>
+          <p>station_id <b>PK</b></p>
+          <p>station_name</p>
+          <p>latitude</p>
+          <p>longitude</p>
+        </article>
+
+        <article class="schema-card">
+          <span class="pill">REFERENCE TABLE</span>
+          <h3>Crime_Classifications</h3>
+          <p>crime_type_id <b>PK</b></p>
+          <p>primary_type</p>
+          <p>description</p>
+          <p>crime_category</p>
+        </article>
+
+        <article class="schema-card main-table">
+          <span class="pill">FACT TABLE</span>
+          <h3>Crime_Incidents</h3>
+          <p>case_number <b>PK</b></p>
+          <p>community_area_id <b>FK</b></p>
+          <p>station_id <b>FK</b></p>
+          <p>crime_type_id <b>FK</b></p>
+          <p>incident_date, arrest, domestic</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top: 28px; margin-bottom: 12px;">Column definitions</h3>
+      <div class="filter-row" id="tableTabs">
+        <button class="filter-btn active" data-table="incidents" type="button">Crime Incidents</button>
+        <button class="filter-btn" data-table="areas" type="button">Community Areas</button>
+        <button class="filter-btn" data-table="stations" type="button">Police Stations</button>
+        <button class="filter-btn" data-table="types" type="button">Crime Classifications</button>
+      </div>
+
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Column</th>
+              <th>Data type</th>
+              <th>Key</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="tableRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. SAMPLE DATA IN HTML TABLES -->
+    <section class="content-section">
+      <h2 class="section-title">Sample database records</h2>
+      <p class="section-desc">Representative cleaned rows stored inside the PostgreSQL tables. Select a table to preview sample records.</p>
+
+      <div class="filter-row" id="sampleTabs">
+        <button class="filter-btn active" data-sample="incidents" type="button">Crime_Incidents (Sample)</button>
+        <button class="filter-btn" data-sample="areas" type="button">Community_Areas (Sample)</button>
+        <button class="filter-btn" data-sample="stations" type="button">Police_Stations (Sample)</button>
+        <button class="filter-btn" data-sample="types" type="button">Crime_Classifications (Sample)</button>
+      </div>
+
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead id="sampleHead"></thead>
+          <tbody id="sampleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 5 INTERACTIVE SQL QUERIES WITH OUTPUTS -->
+    <section class="content-section" id="query-lab">
+      <h2 class="section-title">SQL Queries &amp; Outputs (5 Core Queries)</h2>
+      <p class="section-desc">Select any of the 5 PostgreSQL queries below to inspect the SQL syntax and view its corresponding query output table.</p>
+
+      <div class="query-layout">
+        <div class="query-presets" id="sqlPresets">
+          <button class="preset active" data-qindex="0" type="button">1. Top 5 Crime Types</button>
+          <button class="preset" data-qindex="1" type="button">2. Arrest Rate Breakdown</button>
+          <button class="preset" data-qindex="2" type="button">3. Monthly Crime Volume</button>
+          <button class="preset" data-qindex="3" type="button">4. Domestic vs Non-Domestic</button>
+          <button class="preset" data-qindex="4" type="button">5. High-Hardship Community Areas</button>
+        </div>
+
+        <div class="editor-panel">
+          <div class="editor-top">
+            <span>POSTGRESQL QUERY</span>
+            <button class="btn-small" id="copyQuery" type="button">Copy SQL</button>
+          </div>
+          <textarea id="sqlEditor" spellcheck="false" aria-label="SQL query editor" readonly></textarea>
+          <div class="editor-bottom">
+            <span id="copyStatus">PostgreSQL 16 • Verified Output</span>
+            <a href="query-lab.html" style="color: #e09f7d; text-decoration: none;">Open Full Query Lab →</a>
+          </div>
+
+          <div class="query-output-box">
+            <div class="query-output-header">
+              <span id="outputTitle">QUERY OUTPUT</span>
+              <span id="outputMeta">5 rows returned</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead id="outputHead"></thead>
+                <tbody id="outputBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Chicago Crime &amp; Safety Tracker • Member 2</span>
+    <a href="../index.html">Back to Dashboard ↑</a>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="../script.js"></script>
+  <script src="database.js"></script>
+</body>
+</html>
