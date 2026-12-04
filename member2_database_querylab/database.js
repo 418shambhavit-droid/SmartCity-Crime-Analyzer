@@ -56,4 +56,26 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   showTable("incidents");
+  /* Click-to-zoom full-screen ER diagram viewer */
+  const modal = document.getElementById("imgModal");
+  const modalImg = document.getElementById("modalImg");
+  const modalCaption = document.getElementById("modalCaption");
+  const closeModal = document.getElementById("closeModal");
+
+  document.querySelectorAll(".diagram-card img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalCaption.textContent = img.alt;
+      modal.classList.remove("hidden");
+    });
+  });
+
+  closeModal.addEventListener("click", function () {
+    modal.classList.add("hidden");
+  });
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) modal.classList.add("hidden");
+  });
 });
