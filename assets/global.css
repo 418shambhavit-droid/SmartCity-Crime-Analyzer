@@ -737,7 +737,7 @@ table td, .data-table td { color:#CBD5E1 !important; border-color:#334155 !impor
 .insights-page .page-hero { opacity:1 !important; visibility:visible !important; }
 
 /* ==================================
-   DARK / LIGHT MODE TOGGLE (ALL PAGES)
+   DARK / LIGHT MODE TOGGLE (BULLETPROOF)
 ================================== */
 .theme-toggle {
   background: rgba(255, 255, 255, 0.1);
@@ -756,9 +756,10 @@ table td, .data-table td { color:#CBD5E1 !important; border-color:#334155 !impor
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* 1. Page & Section Backgrounds (Fixes dark navy backdrop on all pages) */
+/* 1. Page & Section Backgrounds */
 body.light-mode,
 body.light-mode main,
+body.light-mode section,
 body.light-mode .dashboard-main,
 body.light-mode .page-hero,
 body.light-mode .content-section,
@@ -769,7 +770,7 @@ body.light-mode .project-navigation {
   color: #1e293b !important;
 }
 
-/* 2. Navbar, Brand Logo & Footer (Fixes invisible "Chicago Crime" text) */
+/* 2. Navbar, Brand Logo & Footer */
 body.light-mode .site-header,
 body.light-mode .site-footer {
   background: #ffffff !important;
@@ -801,6 +802,7 @@ body.light-mode h2,
 body.light-mode h3,
 body.light-mode h4,
 body.light-mode strong,
+body.light-mode b,
 body.light-mode .kpi-value {
   color: #0f172a !important;
 }
@@ -815,70 +817,56 @@ body.light-mode .module-no {
 
 body.light-mode p,
 body.light-mode li,
+body.light-mode span,
 body.light-mode .lead,
 body.light-mode .dashboard-subtitle,
 body.light-mode .section-desc,
-body.light-mode .muted,
-body.light-mode .panel-description,
-body.light-mode .panel-footnote,
-body.light-mode .kpi-foot span,
-body.light-mode .team-mini-card span {
+body.light-mode .muted {
   color: #334155 !important;
   opacity: 1 !important;
 }
 
-/* 4. Cards & Panels Across ALL Pages */
-body.light-mode .dashboard-panel,
-body.light-mode .kpi-card,
-body.light-mode .module-card,
-body.light-mode .panel,
-body.light-mode .metric-card,
-body.light-mode .about-panel,
-body.light-mode .team-mini-card,
-body.light-mode .schema-card,
-body.light-mode .editor-panel,
+/* Keep white text inside dark/blue badges & active buttons */
+body.light-mode .brand-mark,
+body.light-mode .theme-toggle,
+body.light-mode .active,
+body.light-mode .current-page {
+  color: #ffffff !important;
+}
+body.light-mode .main-nav a.active {
+  color: #2563eb !important;
+}
+
+/* 4. ALL Cards, Panels & Recommendation Boxes (Fixes Insights 01/02/03) */
+body.light-mode article,
+body.light-mode [class*="card"],
+body.light-mode [class*="panel"],
+body.light-mode [class*="rec"],
+body.light-mode [class*="step"],
+body.light-mode [class*="item"],
+body.light-mode .table-wrap,
 body.light-mode .query-output-box,
-body.light-mode .graph-card,
-body.light-mode .insight-card,
-body.light-mode .dataset-card,
-body.light-mode .contact-info,
-body.light-mode .contact-form-card {
+body.light-mode .er-diagram-wrap {
   background: #ffffff !important;
   color: #1e293b !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
-}
-
-/* 5. Search Bars, Filters & Form Inputs */
-body.light-mode .site-search,
-body.light-mode .search-box,
-body.light-mode .dashboard-filters,
-body.light-mode .dashboard-search {
-  background: #f1f5f9 !important;
   border-color: #cbd5e1 !important;
-  color: #0f172a !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
 }
 
-body.light-mode input,
-body.light-mode select,
-body.light-mode textarea {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border: 1px solid #cbd5e1 !important;
-}
-
-body.light-mode .search-results {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-/* 6. Tables & SQL Code Area */
+/* 5. ALL Tables & Rows (Fixes invisible dark table rows) */
 body.light-mode table,
-body.light-mode .data-table,
-body.light-mode .incident-table {
+body.light-mode thead,
+body.light-mode tbody,
+body.light-mode tr,
+body.light-mode td {
   background: #ffffff !important;
-  color: #0f172a !important;
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+}
+
+body.light-mode tbody tr:nth-child(even),
+body.light-mode tbody tr:nth-child(even) td {
+  background: #f8fafc !important;
 }
 
 body.light-mode th {
@@ -887,28 +875,58 @@ body.light-mode th {
   border-bottom: 2px solid #cbd5e1 !important;
 }
 
-body.light-mode td {
-  color: #1e293b !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+/* 6. Inline Code & SQL Blocks (Fixes dark crime_incidents / community_areas) */
+body.light-mode code,
+body.light-mode pre,
+body.light-mode #sqlEditor {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px;
+  padding: 2px 6px;
 }
 
-body.light-mode #sqlEditor {
+/* 7. Search Bars, Filter Inputs & Dropdowns (Fixes dark navbar & filter inputs) */
+body.light-mode .site-search,
+body.light-mode .search-box,
+body.light-mode .dashboard-filters,
+body.light-mode .dashboard-search {
   background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .site-search input,
+body.light-mode .search-box input,
+body.light-mode input[type="search"],
+body.light-mode input[type="text"],
+body.light-mode input[type="email"],
+body.light-mode select,
+body.light-mode textarea {
+  background: #ffffff !important;
   color: #0f172a !important;
   border: 1px solid #cbd5e1 !important;
 }
 
-/* 7. Buttons, Tabs & Toggle Button */
-body.light-mode .filter-btn,
-body.light-mode .period-btn,
-body.light-mode .preset,
-body.light-mode .query-preset,
-body.light-mode .filter-reset {
+body.light-mode input::placeholder,
+body.light-mode textarea::placeholder {
+  color: #64748b !important;
+}
+
+body.light-mode .search-results {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* 8. Buttons, Tabs & Theme Toggle */
+body.light-mode button:not(.theme-toggle):not(.active):not(.back-to-top) {
   background: #e2e8f0 !important;
   color: #0f172a !important;
   border: 1px solid #cbd5e1 !important;
 }
 
+body.light-mode button.active,
 body.light-mode .filter-btn.active,
 body.light-mode .period-btn.active,
 body.light-mode .preset.active,
