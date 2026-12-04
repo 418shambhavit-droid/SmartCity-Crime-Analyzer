@@ -735,3 +735,73 @@ table td, .data-table td { color:#CBD5E1 !important; border-color:#334155 !impor
 /* Avoid hidden dark text during page entrance/fade effects */
 .fd-hero, .fd-section, .about-page .page-hero,
 .insights-page .page-hero { opacity:1 !important; visibility:visible !important; }
+
+/* ==================================
+   DARK / LIGHT MODE TOGGLE
+================================== */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Light Mode Overrides */
+body.light-mode {
+  background: #f4f6f9 !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .site-header,
+body.light-mode .site-footer {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+body.light-mode .brand,
+body.light-mode .main-nav a,
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode .kpi-value {
+  color: #0f172a !important;
+}
+
+body.light-mode .dashboard-panel,
+body.light-mode .kpi-card,
+body.light-mode .module-card,
+body.light-mode .panel,
+body.light-mode .metric-card,
+body.light-mode .about-panel,
+body.light-mode .team-mini-card {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+body.light-mode .dashboard-filters,
+body.light-mode .dashboard-filters select,
+body.light-mode .dashboard-filters input,
+body.light-mode .site-search input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-mode .theme-toggle {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}

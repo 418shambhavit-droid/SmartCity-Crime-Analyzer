@@ -216,3 +216,35 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+/* ==================================
+   DARK / LIGHT MODE TOGGLE
+================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  // Create toggle button
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "theme-toggle";
+  toggleBtn.setAttribute("aria-label", "Toggle dark and light mode");
+
+  // Load saved preference from localStorage
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    toggleBtn.textContent = "☾ Dark";
+  } else {
+    toggleBtn.textContent = "☀ Light";
+  }
+
+  // Switch theme on click and save preference
+  toggleBtn.addEventListener("click", function () {
+    const isLight = document.body.classList.toggle("light-mode");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+    toggleBtn.textContent = isLight ? "☾ Dark" : "☀ Light";
+  });
+
+  header.appendChild(toggleBtn);
+});
