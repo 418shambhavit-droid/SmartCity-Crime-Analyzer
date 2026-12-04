@@ -1,4 +1,4 @@
-/* MEMBER 2 — DATABASE & QUERY LAB */
+/* MEMBER 2 — DATABASE PAGE */
 .database-page .page-hero {
   background: linear-gradient(110deg, #e8e5dc, #f5f4ef 70%);
   max-width: none;
@@ -10,30 +10,60 @@
   font-weight: 400;
 }
 
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.diagram-card {
+  background: #17211d;
+  border: 1px solid #3a4a43;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 0;
+  color: #dce9dd;
+}
+
+.diagram-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.diagram-card figcaption {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #b8c4bb;
+}
+
 .schema-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin: 25px 0;
+  margin-top: 18px;
 }
 
 .schema-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 7px;
-  padding: 18px;
-  position: relative;
+  padding: 16px;
 }
 
 .schema-card h3 {
   font-family: Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+  margin: 6px 0 8px;
 }
 
 .schema-card p {
-  font: .78rem Consolas, monospace;
+  font: 0.78rem Consolas, monospace;
   border-bottom: 1px solid #eee;
-  padding: 7px 0;
+  padding: 6px 0;
   margin: 0;
   color: #5c655e;
 }
@@ -45,92 +75,16 @@
 
 .main-table {
   border: 2px solid var(--rust);
+  grid-column: span 2;
 }
 
-.query-layout {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.query-presets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.preset {
-  text-align: left;
-  padding: 12px;
-  border: 1px solid #3a4a43;
-  background: #17211d;
-  color: #dce9dd;
-  cursor: pointer;
-  border-radius: 5px;
-  font-size: .8rem;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.preset:hover {
-  background: #273630;
-  color: #ffffff;
-  border-color: #506057;
-}
-
-.preset.active {
-  background: var(--rust, #c85a32);
-  color: #ffffff;
-  border-color: var(--rust, #c85a32);
-}
-
-.editor-panel {
-  background: #202b27;
-  border-radius: 7px;
-  padding: 14px;
-  color: #e7eee8;
-}
-
-.editor-top,
-.editor-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: .7rem;
-  letter-spacing: .1em;
-}
-
-.editor-panel textarea {
-  width: 100%;
-  height: 210px;
-  margin: 12px 0;
-  padding: 15px;
-  border: 1px solid #506057;
-  border-radius: 5px;
-  background: #17211d;
-  color: #dce9dd;
-  font: .85rem/1.7 Consolas, monospace;
-  resize: vertical;
-}
-
-.editor-bottom {
-  letter-spacing: 0;
-  color: #b8c4bb;
-}
-
-@media (max-width: 900px) {
+@media (max-width: 850px) {
+  .diagram-grid,
   .schema-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
-  .query-layout {
     grid-template-columns: 1fr;
   }
 
-  .schema-grid {
-    grid-template-columns: 1fr;
+  .main-table {
+    grid-column: span 1;
   }
 }
