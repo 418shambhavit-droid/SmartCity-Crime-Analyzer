@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Query Lab | Chicago Crime Tracker</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="query-lab.css">
+  <link rel="stylesheet" href="../assets/global.css">
+</head>
+<body class="querylab-page">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Chicago Crime Tracker home">
+      <span class="brand-mark">C</span>
+      <span>Chicago Crime<br><small>&amp; Safety Tracker</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="../index.html">Dashboard</a>
+      <a href="database.html">Database</a>
+      <a class="active" aria-current="page" href="query-lab.html">Query Lab</a>
+      <a href="../member1_home_cleaning/cleaning.html">Schema &amp; Cleaning</a>
+      <a href="../member3_fsd_visualisation/visualisation.html">Data Visualisation</a>
+      <a href="../member4_insights_about/insights.html">Insights</a>
+      <a href="../member3_fsd_visualisation/frontend-development.html">Frontend Development</a>
+      <a href="../member4_insights_about/about.html">About Project</a>
+    </nav>
+    <div class="site-search" data-base="../">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="search" class="site-search-input" placeholder="Search pages, database, graphs, insights..." autocomplete="off" aria-label="Search website">
+      </div>
+      <div class="search-results"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero query-hero">
+      <p class="eyebrow">02 / DATABASE &amp; SQL • MEMBER 2 (ARJUN BALGAONKAR)</p>
+      <h1>Query Lab.<br><em>Sample data &amp; SQL outputs.</em></h1>
+      <p class="lead">
+        Inspect representative records from our normalized Chicago crime tables and explore 5 verified MySQL queries
+        covering JOINs, aggregations, and socioeconomic grouping.
+      </p>
+    </section>
+
+    <!-- 1. SAMPLE DATA IN HTML TABLE + LIVE JS FILTER -->
+    <section class="content-section">
+      <h2 class="section-title">Sample Data — <code>crime_incidents</code> (Joined View)</h2>
+      <p class="section-desc">Type any crime type, community area, or arrest status below to filter rows live.</p>
+
+      <input type="search" id="tableSearch" class="table-search" placeholder="Filter rows (e.g. THEFT, Austin, Yes)..." aria-label="Filter sample crime records">
+
+      <div class="panel table-wrap">
+        <table class="data-table" id="crimeTable">
+          <thead>
+            <tr>
+              <th>incident_id</th>
+              <th>incident_date</th>
+              <th>primary_type</th>
+              <th>location_description</th>
+              <th>area_name</th>
+              <th>district_id</th>
+              <th>arrest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>14347008</td><td>2026-10-03 00:00</td><td>CRIMINAL DAMAGE</td><td>STREET</td><td>Near West Side</td><td>12</td><td>No</td></tr>
+            <tr><td>14348780</td><td>2026-10-03 00:00</td><td>MOTOR VEHICLE THEFT</td><td>STREET</td><td>Logan Square</td><td>14</td><td>No</td></tr>
+            <tr><td>14210482</td><td>2026-07-14 18:30</td><td>THEFT</td><td>DEPARTMENT STORE</td><td>Near North Side</td><td>18</td><td>No</td></tr>
+            <tr><td>14210489</td><td>2026-07-14 21:15</td><td>BATTERY</td><td>APARTMENT</td><td>Austin</td><td>15</td><td>Yes</td></tr>
+            <tr><td>14195677</td><td>2026-08-03 23:05</td><td>NARCOTICS</td><td>SIDEWALK</td><td>West Garfield Park</td><td>11</td><td>Yes</td></tr>
+            <tr><td>14115318</td><td>2026-05-09 14:40</td><td>THEFT</td><td>SMALL RETAIL STORE</td><td>Loop</td><td>1</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. SAMPLE DATA — COMMUNITY AREAS -->
+    <section class="content-section">
+      <h2 class="section-title">Sample Data — <code>community_areas</code></h2>
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>community_area_id</th>
+              <th>area_name</th>
+              <th>hardship_index</th>
+              <th>per_capita_income</th>
+              <th>pct_below_poverty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>8</td><td>Near North Side</td><td>1</td><td>$88,669</td><td>12.9%</td></tr>
+            <tr><td>25</td><td>Austin</td><td>73</td><td>$15,957</td><td>28.6%</td></tr>
+            <tr><td>28</td><td>Near West Side</td><td>15</td><td>$44,689</td><td>20.6%</td></tr>
+            <tr><td>32</td><td>Loop</td><td>3</td><td>$65,526</td><td>14.7%</td></tr>
+            <tr><td>54</td><td>Riverdale</td><td>98</td><td>$8,201</td><td>56.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 5 SQL QUERIES WITH VERIFIED OUTPUTS -->
+    <section class="content-section">
+      <h2 class="section-title">5 Core SQL Queries &amp; Outputs</h2>
+      <p class="section-desc">Select any query from the library to inspect the MySQL syntax, copy it, or toggle its verified output table.</p>
+
+      <div class="query-layout">
+        <aside class="query-sidebar" id="queryPresets">
+          <h3>Query Library</h3>
+          <button class="query-preset active" data-index="0" type="button">1. Top 5 Crime Types (JOIN)</button>
+          <button class="query-preset" data-index="1" type="button">2. Overall Arrest Rate</button>
+          <button class="query-preset" data-index="2" type="button">3. Peak Monthly Volume</button>
+          <button class="query-preset" data-index="3" type="button">4. Domestic vs Non-Domestic</button>
+          <button class="query-preset" data-index="4" type="button">5. Top Areas &amp; Hardship (JOIN)</button>
+        </aside>
+
+        <div class="query-workspace">
+          <div class="query-toolbar">
+            <span>MYSQL 8.0 QUERY</span>
+            <div class="toolbar-actions">
+              <button class="action-btn" id="toggleOutput" type="button">Hide Output</button>
+              <button class="action-btn copy-btn" id="copySql" type="button">Copy SQL</button>
+            </div>
+          </div>
+
+          <pre id="sqlDisplay" class="sql-display"></pre>
+          <p id="queryStatus" class="query-status">Verified against 175,657 cleaned 2026 Chicago records.</p>
+
+          <div id="outputBox" class="output-box">
+            <table>
+              <thead id="outputHead"></thead>
+              <tbody id="outputBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Chicago Crime &amp; Safety Tracker • Member 2 (Arjun Balgaonkar)</span>
+    <a href="database.html">← Back to Database Schema</a>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+  <script src="query-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* MEMBER 2 — QUERY LAB PAGE */
+.querylab-page .query-hero {
+  background: linear-gradient(110deg, #e8e5dc, #f5f4ef 70%);
+  max-width: none;
+  padding-left: max(5%, calc((100% - 1050px) / 2));
+}
+
+.querylab-page .query-hero h1 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.table-search {
+  width: 100%;
+  max-width: 340px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.query-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.query-sidebar {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.query-sidebar h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.query-preset {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  border: 1px solid #3a4a43;
+  background: #17211d;
+  color: #dce9dd;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.query-preset:hover {
+  background: #273630;
+  color: #fff;
+}
+
+.query-preset.active {
+  background: var(--rust, #c85a32);
+  color: #fff;
+  border-color: var(--rust, #c85a32);
+}
+
+.query-workspace {
+  background: #202b27;
+  border-radius: 8px;
+  padding: 18px;
+  color: #e7eee8;
+}
+
+.query-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #b77a52;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.copy-btn {
+  background: #53665a;
+}
+
+.sql-display {
+  background: #17211d;
+  border: 1px solid #506057;
+  border-radius: 5px;
+  padding: 14px;
+  margin: 14px 0 8px;
+  overflow-x: auto;
+  font: 0.85rem/1.65 Consolas, monospace;
+  color: #dce9dd;
+}
+
+.query-status {
+  font-size: 0.8rem;
+  color: #b8c4bb;
+  margin: 0 0 14px;
+}
+
+.output-box {
+  background: #17211d;
+  border: 1px solid #3a4a43;
+  border-radius: 6px;
+  padding: 14px;
+  overflow-x: auto;
+}
+
+.output-box table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.output-box th,
+.output-box td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #2e3d37;
+}
+
+.output-box th {
+  color: #e09f7d;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .query-layout {
+    grid-template-columns: 1fr;
+  }
+}
