@@ -1,0 +1,431 @@
+
+/* =====================================================
+   MEMBER 3 — FRONTEND & DATA VISUALISATION
+   City Crime & Safety Tracker — Chicago 2026
+===================================================== */
+
+
+/* =====================================================
+   1. PAGE HERO
+===================================================== */
+
+.visualisation-page .page-hero {
+    background: linear-gradient(110deg, #e6eae5, #f5f4ef 70%);
+    max-width: none;
+    padding-left: max(5%, calc((100% - 1050px) / 2));
+}
+
+.visualisation-page .page-hero h1 em {
+    color: var(--rust);
+    font-weight: 400;
+}
+
+
+/* =====================================================
+   2. TECHNOLOGY CARDS
+===================================================== */
+
+.tech-mark {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.tech-card h3 {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+}
+
+
+/* =====================================================
+   3. INTERACTIVE FRONTEND DEMOS
+===================================================== */
+
+.demo-card h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.counter {
+    font-family: Georgia, serif;
+    font-size: 3.2rem;
+    margin: 10px 0 16px;
+}
+
+.button-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.secondary {
+    background: #68716a;
+}
+
+.color-box {
+    height: 85px;
+    background: #dce8dc;
+    display: grid;
+    place-items: center;
+    margin: 12px 0;
+    border-radius: 5px;
+    color: #24352b;
+    font-weight: 700;
+    transition: background 0.4s ease;
+}
+
+.detail-text {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   4. GRAPH SEARCH
+===================================================== */
+
+.graph-search-box {
+    margin: 22px 0;
+}
+
+.graph-search-box input,
+.search-wrap input {
+    width: min(100%, 500px);
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.graph-search-box input:focus,
+.search-wrap input:focus {
+    border-color: var(--rust);
+    box-shadow: 0 0 0 3px rgba(160, 91, 62, 0.12);
+}
+
+
+/* =====================================================
+   5. GRAPH CATEGORY FILTERS
+===================================================== */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.filter-btn {
+    padding: 9px 17px;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: #fff;
+    color: var(--dark);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    background: #e9ede6;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--dark);
+    color: #fff;
+    border-color: var(--dark);
+}
+
+
+/* =====================================================
+   6. GRAPH CATEGORY HEADINGS
+===================================================== */
+
+.graph-category-title {
+    margin-top: 40px;
+    margin-bottom: 8px;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--dark);
+}
+
+
+/* =====================================================
+   7. GRAPH GRID
+===================================================== */
+
+.graph-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 22px 0 35px;
+    align-items: start;
+}
+
+
+/* =====================================================
+   8. GRAPH CARDS
+===================================================== */
+
+.graph-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.graph-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+    border-color: #d6c5b3;
+}
+
+
+/* =====================================================
+   9. ORIGINAL POWERPOINT GRAPH IMAGES
+===================================================== */
+
+.graph-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.35s ease;
+}
+
+.graph-card:hover .graph-image {
+    transform: scale(1.015);
+}
+
+
+/* =====================================================
+   10. GRAPH CAPTIONS
+===================================================== */
+
+.graph-caption {
+    padding: 18px;
+}
+
+.graph-caption h3 {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin: 0 0 9px;
+}
+
+.graph-caption p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.graph-caption small {
+    display: block;
+    margin-top: 12px;
+    color: var(--rust);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+}
+
+
+/* =====================================================
+   11. NO RESULTS MESSAGE
+===================================================== */
+
+.no-results {
+    padding: 22px;
+    color: var(--muted);
+    text-align: center;
+    background: #f5f4ef;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   12. GRAPH IMAGE ZOOM MODAL
+===================================================== */
+
+.graph-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 18, 16, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.graph-modal.active {
+    display: flex;
+    animation: modalFade 0.25s ease;
+}
+
+.graph-modal img {
+    max-width: 95%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.graph-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #222;
+    font-size: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.graph-modal-close:hover {
+    transform: rotate(90deg);
+}
+
+.graph-modal-caption {
+    position: absolute;
+    bottom: 15px;
+    color: white;
+    text-align: center;
+    padding: 0 15px;
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   13. ANIMATIONS
+===================================================== */
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.graph-card {
+    animation: graphAppear 0.6s ease both;
+}
+
+@keyframes graphAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   14. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .graph-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .graph-image {
+        max-height: 420px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .graph-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .graph-category-title {
+        font-size: 1.3rem;
+    }
+
+    .graph-caption {
+        padding: 14px;
+    }
+
+    .filter-row {
+        gap: 7px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+    .graph-modal {
+        padding: 12px;
+    }
+
+    .graph-modal img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+
+    .graph-modal-close {
+        top: 12px;
+        right: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   15. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .graph-card,
+    .graph-image,
+    .filter-btn,
+    .color-box {
+        animation: none;
+        transition: none;
+    }
+
+}

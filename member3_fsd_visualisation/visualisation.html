@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Visualisation | Chicago Crime Tracker</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="visualisation.css">
+    <link rel="stylesheet" href="../assets/global.css">
+
+    <style>
+        /* Exploratory Data Analysis (EDA) graph gallery */
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .graph-card {
+            background: #fff;
+            border: 1px solid #e8e2d9;
+            border-radius: 16px;
+            padding: 16px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .graph-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+        }
+
+        .graph-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 10px;
+            cursor: zoom-in;
+        }
+
+        .graph-caption {
+            padding: 15px 4px 5px;
+        }
+
+        .graph-caption h3 {
+            margin-bottom: 8px;
+        }
+
+        .graph-caption p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .graph-caption small {
+            color: #997044;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .graph-category-title {
+            margin-top: 40px;
+            margin-bottom: 5px;
+            font-size: 22px;
+        }
+
+        .graph-search-box {
+            margin: 22px 0;
+        }
+
+        .graph-search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 13px 16px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .graph-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .graph-modal.active {
+            display: flex;
+        }
+
+        .graph-modal img {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .graph-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: white;
+            color: #222;
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .graph-modal-caption {
+            position: absolute;
+            bottom: 15px;
+            color: white;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        @media (max-width: 750px) {
+            .graph-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="visualisation-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="../index.html" aria-label="Chicago Crime Tracker home">
+            <span class="brand-mark">C</span>
+            <span>
+                Chicago Crime<br>
+                <small>&amp; Safety Tracker</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+            <a href="../index.html">Dashboard</a>
+            <a href="../member2_database_querylab/database.html">Database</a>
+            <a href="../member2_database_querylab/query-lab.html">Query Lab</a>
+            <a href="../member1_home_cleaning/cleaning.html">Schema &amp; Cleaning</a>
+            <a class="active" aria-current="page" href="visualisation.html">Data Visualisation</a>
+            <a href="../member4_insights_about/insights.html">Insights</a>
+            <a href="frontend-development.html">Frontend Development</a>
+            <a href="../member4_insights_about/about.html">About Project</a>
+        </nav>
+
+        <!-- WEBSITE SEARCH -->
+        <div class="site-search" data-base="../">
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    class="site-search-input"
+                    placeholder="Search pages, database, graphs, insights..."
+                    autocomplete="off"
+                    aria-label="Search website"
+                >
+            </div>
+            <div class="search-results"></div>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HERO -->
+        <section class="page-hero">
+            <p class="eyebrow">EDADV / DATA ANALYSIS / VISUALISATION</p>
+
+            <h1>
+                Discover patterns.<br>
+                <em>Understand the data.</em>
+            </h1>
+
+            <p class="lead">
+                Explore the analytical visualisations from our
+                Chicago Crime &amp; Safety Tracker project.
+                These charts present crime patterns, temporal trends,
+                socioeconomic relationships, and police district performance.
+            </p>
+        </section>
+
+        <!-- GRAPH GALLERY -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 class="section-title">
+                        Exploratory Data Analysis (EDA) Visualisations
+                    </h2>
+
+                    <p class="section-desc">
+                        Filter by category or search below to inspect each analytical figure.
+                        Click any chart to open a full-screen preview.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="graph-search-box">
+                <input
+                    type="search"
+                    id="graphSearch"
+                    placeholder="Search analytical charts..."
+                    aria-label="Search graphs"
+                >
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filter-row" id="graphFilters">
+                <button class="filter-btn active" data-filter="all">All graphs</button>
+                <button class="filter-btn" data-filter="crime">Crime</button>
+                <button class="filter-btn" data-filter="arrest">Arrest</button>
+                <button class="filter-btn" data-filter="time">Time</button>
+                <button class="filter-btn" data-filter="socio">Socioeconomic</button>
+                <button class="filter-btn" data-filter="geo">Geographic</button>
+                <button class="filter-btn" data-filter="police">Police</button>
+            </div>
+
+            <h2 class="graph-category-title">Analytical Chart Gallery</h2>
+
+            <div class="graph-grid" id="graphGrid">
+
+                <article class="graph-card" data-category="crime">
+                    <img
+                        src="../assets/graphs/01_crime_categories_and_premises.png"
+                        alt="Crime categories and premise locations"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Crime Categories &amp; Premises</h3>
+                        <p>Visual analysis of the most frequently reported crime types and premise locations.</p>
+                        <small>EDA Figure 01 · Crime Distribution</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="arrest">
+                    <img
+                        src="../assets/graphs/02_arrest_and_domestic_profile.png"
+                        alt="Arrest and domestic profile"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Arrest &amp; Domestic Profile</h3>
+                        <p>Examines overall arrest outcomes and domestic versus non-domestic incidents.</p>
+                        <small>EDA Figure 02 · Enforcement Outcomes</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="time">
+                    <img
+                        src="../assets/graphs/03_monthly_crime_trends.png"
+                        alt="Monthly crime trends"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Monthly Crime Trends</h3>
+                        <p>Displays monthly reported crime trends and changes across the observed period.</p>
+                        <small>EDA Figure 03 · Temporal Analysis</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="time">
+                    <img
+                        src="../assets/graphs/04_weekly_and_hourly_crime_patterns.png"
+                        alt="Weekly and hourly crime patterns"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Weekly &amp; Hourly Crime Patterns</h3>
+                        <p>Examines incident patterns by day of the week and hour of the day.</p>
+                        <small>EDA Figure 04 · Temporal Analysis</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="time">
+                    <img
+                        src="../assets/graphs/05_biological_clock_and_hour_zero.png"
+                        alt="Biological clock and hour zero analysis"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Biological Clock &amp; Hour-Zero Analysis</h3>
+                        <p>Explores time-based crime patterns and the treatment of default midnight timestamps.</p>
+                        <small>EDA Figure 05 · Temporal Diagnostics</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="socio">
+                    <img
+                        src="../assets/graphs/06_socioeconomic_correlation.png"
+                        alt="Socioeconomic correlation analysis"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Socioeconomic Correlation</h3>
+                        <p>Studies relationships between community hardship indicators and crime composition.</p>
+                        <small>EDA Figure 06 · Socioeconomic Factors</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="geo">
+                    <img
+                        src="../assets/graphs/07_violent_and_property_hotspots.png"
+                        alt="Violent and property crime hotspots"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Violent &amp; Property Crime Hotspots</h3>
+                        <p>Presents geographic crime patterns alongside police station locations.</p>
+                        <small>EDA Figure 07 · Geospatial Hotspots</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="police arrest">
+                    <img
+                        src="../assets/graphs/08_enforcement_and_proximity_diagnostics.png"
+                        alt="Enforcement and proximity diagnostics"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Enforcement &amp; Proximity Diagnostics</h3>
+                        <p>Examines enforcement windows, station distance, and proximity-related patterns.</p>
+                        <small>EDA Figure 08 · Police &amp; Proximity</small>
+                    </div>
+                </article>
+
+                <article class="graph-card" data-category="police arrest">
+                    <img
+                        src="../assets/graphs/09_police_district_performance.png"
+                        alt="Police district performance"
+                        class="graph-image"
+                        loading="lazy"
+                    >
+                    <div class="graph-caption">
+                        <h3>Police District Performance</h3>
+                        <p>Compares crime volume and arrest performance across police districts.</p>
+                        <small>EDA Figure 09 · District Benchmarking</small>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="no-results hidden" id="noGraphs">
+                No graphs match your search.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- IMAGE ZOOM MODAL -->
+    <div class="graph-modal" id="graphModal" role="dialog" aria-modal="true" aria-label="Enlarged graph preview">
+        <button class="graph-modal-close" id="closeGraphModal" aria-label="Close preview">×</button>
+        <img src="" alt="Enlarged graph" id="modalGraphImage">
+        <p class="graph-modal-caption" id="modalGraphCaption"></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <span>Chicago Crime &amp; Safety Tracker • Member 3</span>
+        <a href="../index.html">Back to Dashboard ↑</a>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="../script.js"></script>
+    <script src="visualisation.js"></script>
+
+    <!-- GRAPH ZOOM -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("graphModal");
+            const modalImage = document.getElementById("modalGraphImage");
+            const modalCaption = document.getElementById("modalGraphCaption");
+            const closeButton = document.getElementById("closeGraphModal");
+
+            document.querySelectorAll(".graph-image").forEach(function (image) {
+                image.addEventListener("click", function () {
+                    modalImage.src = image.src;
+                    modalImage.alt = image.alt;
+                    const caption = image.closest(".graph-card").querySelector("h3");
+                    modalCaption.textContent = caption.textContent;
+                    modal.classList.add("active");
+                });
+            });
+
+            function closeModal() {
+                modal.classList.remove("active");
+                modalImage.src = "";
+            }
+
+            closeButton.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
