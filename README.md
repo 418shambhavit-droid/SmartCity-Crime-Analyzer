@@ -14,7 +14,7 @@ An integrated **Exploratory Data Analytics (EDADV)**, **Database Management Syst
 | Member | Role | Responsibility |
 | :--- | :--- | :--- |
 | **Shambhavi Terdal** | Member 1 (Team Leader) | Main Dashboard, Data Schema & Cleaning |
-| **Arjun Balgaonkar** | Member 2 | PostgreSQL Database, ER Diagram & SQL Query Lab |
+| **Arjun Balgaonkar** | Member 2 | MySQL Database (BCNF), ER Diagram & SQL Query Lab |
 | **Rida Satkhed** | Member 3 | Data Visualisation (EDA) & Frontend Development |
 | **Vedantraj Navale** | Member 4 | Analytical Insights, Recommendations & About Page |
 
@@ -25,7 +25,7 @@ An integrated **Exploratory Data Analytics (EDADV)**, **Database Management Syst
 ## ✨ Key Features
 - **Command Dashboard:** Unified project overview, KPI metrics, problem statement, and team roles.
 - **Schema & Cleaning:** Interactive 6-stage data preparation pipeline and row-count cleaning summary.
-- **Database & Query Lab:** Inline SVG ER diagram, normalized 4-table PostgreSQL schema, sample data tables, and 5 interactive SQL queries with output tables.
+- **Database & Query Lab:** Before/After BCNF normalization & ER diagrams, 5-table MySQL relational schema with interactive column tabs, live-searchable HTML sample data tables, and 5 interactive SQL queries with show/hide output toggles and SQL copy.
 - **Data Visualisation:** 9 filterable, searchable EDA charts with full-screen zoom modal.
 - **Insights & About:** Key analytical findings, community-safety recommendations, and a validated feedback form.
 
