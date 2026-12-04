@@ -1,0 +1,235 @@
+
+/* MEMBER 3 - FRONTEND DEVELOPMENT */
+
+.frontend-development-page .fd-hero {
+    padding: 85px 8%;
+    background: linear-gradient(120deg, #e6eae5, #f5f4ef);
+}
+
+.fd-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.fd-hero h1 em {
+    color: var(--rust);
+}
+
+.fd-hero p:not(.eyebrow) {
+    max-width: 700px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.fd-button,
+.fd-action {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.fd-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 5%;
+}
+
+.fd-section h2 {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+}
+
+.fd-description {
+    color: var(--muted);
+}
+
+.fd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.fd-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.fd-card h3 {
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.fd-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: .88rem;
+}
+
+.fd-card span {
+    color: var(--rust);
+    font-size: .68rem;
+    font-weight: bold;
+    letter-spacing: .1em;
+}
+
+.tech-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.interactive-section {
+    background: #e9ece6;
+    max-width: none;
+    padding-left: max(5%, calc((100% - 1050px)/2));
+    padding-right: 5%;
+}
+
+.demo-card {
+    min-height: 230px;
+}
+
+.counter-value {
+    font-size: 3rem;
+    font-family: Georgia, serif;
+    color: var(--rust) !important;
+}
+
+.fd-button-row {
+    display: flex;
+    gap: 8px;
+}
+
+.fd-button-row button {
+    padding: 9px 15px;
+    border: none;
+    background: var(--dark);
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.color-demo {
+    min-height: 85px;
+    display: grid;
+    place-items: center;
+    background: #dce8dc;
+    border-radius: 5px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#typeText {
+    min-height: 45px;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+}
+
+.responsive-section > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.responsive-demo {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.device {
+    text-align: center;
+}
+
+.device-screen {
+    background: var(--dark);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: .8rem;
+}
+
+.desktop-screen {
+    width: 220px;
+    height: 135px;
+}
+
+.tablet-screen {
+    width: 145px;
+    height: 120px;
+}
+
+.mobile-screen {
+    width: 75px;
+    height: 135px;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.workflow div {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.workflow b {
+    color: var(--rust);
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+}
+
+.workflow span {
+    font-size: .85rem;
+}
+
+@media(max-width:900px) {
+    .fd-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workflow {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .fd-grid,
+    .workflow {
+        grid-template-columns: 1fr;
+    }
+}

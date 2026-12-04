@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Frontend Development | City Crime & Safety Tracker</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="frontend-development.css">
+    <link rel="stylesheet" href="../assets/global.css">
+</head>
+
+<body class="frontend-development-page">
+
+<header class="site-header">
+
+    <a class="brand" href="../index.html">
+        <span class="brand-mark">C</span>
+        <span>City Crime<br><small>& Safety Tracker</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../member2_database_querylab/database.html">Database</a>
+    <a href="../member2_database_querylab/query-lab.html">Query Lab</a>
+    <a href="../member1_home_cleaning/cleaning.html">Schema &amp; Cleaning</a>
+    <a href="visualisation.html">Data Visualisation</a>
+    <a href="../member4_insights_about/insights.html">Insights</a>
+    <a class="active" aria-current="page" href="frontend-development.html">Frontend Development</a>
+    <a href="../member4_insights_about/about.html">About Project</a>
+  </nav>
+
+    <div class="site-search" data-base="../">
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+            type="search"
+            class="site-search-input"
+            placeholder="Search pages, database, graphs, insights..."
+            autocomplete="off"
+            aria-label="Search website"
+        >
+    </div>
+
+    <div class="search-results"></div>
+</div>
+
+
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="fd-hero">
+
+        <p class="eyebrow">03 / FULL STACK DEVELOPMENT • MEMBER 3</p>
+
+        <h1>Building the experience.<br>
+            <em>Bringing data to life.</em>
+        </h1>
+
+        <p>
+            This project website transforms our database and analytical
+            work into an interactive platform using HTML, CSS,
+            Tailwind CSS and JavaScript.
+        </p>
+
+        <a href="#technologies" class="fd-button">Explore technologies ↓</a>
+
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+
+    <section class="fd-section" id="technologies">
+
+        <p class="eyebrow">OUR TECHNOLOGY STACK</p>
+
+        <h2>Technologies behind the website</h2>
+
+        <div class="fd-grid">
+
+            <article class="fd-card">
+                <div class="tech-icon">5</div>
+                <h3>HTML5</h3>
+                <p>
+                    Provides the structure of the website, including
+                    navigation, sections, forms, tables and content.
+                </p>
+                <span>STRUCTURE</span>
+            </article>
+
+            <article class="fd-card">
+                <div class="tech-icon">✦</div>
+                <h3>CSS3</h3>
+                <p>
+                    Controls colors, typography, spacing, layouts,
+                    animations and responsive design.
+                </p>
+                <span>STYLING</span>
+            </article>
+
+            <article class="fd-card">
+                <div class="tech-icon">T</div>
+                <h3>Tailwind CSS</h3>
+                <p>
+                    Utility classes help build responsive layouts
+                    and consistent interface components.
+                </p>
+                <span>UTILITY STYLING</span>
+            </article>
+
+            <article class="fd-card">
+                <div class="tech-icon">JS</div>
+                <h3>JavaScript</h3>
+                <p>
+                    Adds interactive functionality such as
+                    filtering, searching and dynamic updates.
+                </p>
+                <span>INTERACTIVITY</span>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE LAB -->
+
+    <section class="fd-section interactive-section">
+
+        <p class="eyebrow">TRY IT YOURSELF</p>
+
+        <h2>Interactive JavaScript Lab</h2>
+
+        <p class="fd-description">
+            These small demonstrations show how JavaScript
+            makes a website interactive.
+        </p>
+
+        <div class="fd-grid">
+
+            <!-- COUNTER -->
+
+            <div class="fd-card demo-card">
+
+                <h3>Live Counter</h3>
+
+                <p class="counter-value" id="counterValue">0</p>
+
+                <div class="fd-button-row">
+                    <button id="decreaseBtn">−</button>
+                    <button id="increaseBtn">+</button>
+                    <button id="resetBtn">Reset</button>
+                </div>
+
+            </div>
+
+
+            <!-- COLOR CHANGER -->
+
+            <div class="fd-card demo-card">
+
+                <h3>Color Changer</h3>
+
+                <div class="color-demo" id="colorDemo">
+                    Change my color!
+                </div>
+
+                <button class="fd-action" id="colorBtn">
+                    Change Color
+                </button>
+
+            </div>
+
+
+            <!-- SHOW HIDE -->
+
+            <div class="fd-card demo-card">
+
+                <h3>Show / Hide Content</h3>
+
+                <p id="extraText" class="hidden">
+                    JavaScript can dynamically change
+                    the content of an HTML page.
+                </p>
+
+                <button class="fd-action" id="toggleBtn">
+                    Show Details
+                </button>
+
+            </div>
+
+
+            <!-- TYPEWRITER -->
+
+            <div class="fd-card demo-card">
+
+                <h3>Typewriter Effect</h3>
+
+                <p id="typeText">
+                    Interactive website
+                </p>
+
+                <button class="fd-action" id="typeBtn">
+                    Replay Animation
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESPONSIVE DESIGN -->
+
+    <section class="fd-section responsive-section">
+
+        <p class="eyebrow">USER EXPERIENCE</p>
+
+        <h2>Responsive Website Design</h2>
+
+        <p>
+            Our website is designed to adjust to different screen
+            sizes, including desktops, tablets and mobile phones.
+        </p>
+
+        <div class="responsive-demo">
+
+            <div class="device">
+                <div class="device-screen desktop-screen">
+                    Desktop
+                </div>
+                <h3>Desktop</h3>
+            </div>
+
+            <div class="device">
+                <div class="device-screen tablet-screen">
+                    Tablet
+                </div>
+                <h3>Tablet</h3>
+            </div>
+
+            <div class="device">
+                <div class="device-screen mobile-screen">
+                    Mobile
+                </div>
+                <h3>Mobile</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVELOPMENT PROCESS -->
+
+    <section class="fd-section">
+
+        <p class="eyebrow">DEVELOPMENT WORKFLOW</p>
+
+        <h2>How we developed the frontend</h2>
+
+        <div class="workflow">
+
+            <div><b>01</b><span>Planning the website structure</span></div>
+            <div><b>02</b><span>Creating HTML pages</span></div>
+            <div><b>03</b><span>Applying CSS and Tailwind styling</span></div>
+            <div><b>04</b><span>Adding JavaScript interactions</span></div>
+            <div><b>05</b><span>Connecting frontend with backend</span></div>
+            <div><b>06</b><span>Testing and debugging</span></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <span>City Crime & Safety Tracker • Member 3</span>
+    <a href="../index.html">Back to main homepage ↑</a>
+</footer>
+
+<script src="../script.js"></script>
+<script src="frontend-development.js"></script>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+</body>
+</html>
