@@ -1,0 +1,352 @@
+/* MEMBER 4 — INSIGHTS & ABOUT */
+.insights-page .page-hero {
+  background: linear-gradient(110deg, #eee5dc, #f5f4ef 70%);
+  max-width: none;
+  padding-left: max(5%, calc((100% - 1050px) / 2));
+}
+
+.insights-page .page-hero h1 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.metric-card {
+  background: var(--dark);
+  color: white;
+  padding: 22px 18px;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric-card span {
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  color: #d5b49e;
+  font-weight: 800;
+}
+
+.metric-card strong {
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+
+.metric-card small {
+  font-size: 0.75rem;
+  color: #d4ddd6;
+  line-height: 1.5;
+}
+
+.panel h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.recommendation-list article {
+  display: flex;
+  gap: 20px;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.recommendation-list article > b {
+  font-family: Georgia, serif;
+  color: var(--rust);
+  font-size: 1.4rem;
+}
+
+.recommendation-list h3 {
+  margin: 0 0 7px;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.recommendation-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.about-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  background: var(--dark);
+  color: white;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.about-panel h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.about-panel .muted {
+  color: #d1dbd3;
+  line-height: 1.6;
+}
+
+.about-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #ffffff30;
+  padding: 9px 0;
+  font-size: 0.8rem;
+}
+
+.about-details span {
+  color: #d1dbd3;
+  text-align: right;
+}
+
+.team-heading {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin: 30px 0 15px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.team-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .about-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===================================
+   ABOUT PROJECT PAGE
+=================================== */
+
+.about-page .about-hero {
+    background: linear-gradient(110deg, #e8e5dc, #f5f4ef 75%);
+}
+
+.about-page .about-hero h1 em {
+    color: var(--rust);
+    font-weight: 400;
+}
+
+.about-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.about-overview-grid .panel h3,
+.subject-card h3,
+.dataset-item h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.about-overview-grid .panel p,
+.subject-card p,
+.dataset-item p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: .88rem;
+}
+
+.subject-card {
+    min-height: 250px;
+}
+
+.subject-number,
+.dataset-number {
+    color: var(--rust);
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+}
+
+.subject-card h4 {
+    font-size: .85rem;
+    color: var(--rust);
+}
+
+.dataset-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.dataset-item {
+    display: flex;
+    gap: 22px;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 22px;
+    border-radius: 7px;
+}
+
+.dataset-item h3 {
+    margin: 0 0 8px;
+}
+
+.dataset-item p {
+    margin: 5px 0;
+}
+
+.dataset-item strong {
+    color: var(--rust);
+    font-size: .78rem;
+}
+
+.technology-section {
+    background: #e9ece6;
+    max-width: none;
+    padding-left: max(5%, calc((100% - 1050px)/2));
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.technology-list span {
+    padding: 12px 18px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    font-size: .83rem;
+    font-weight: 600;
+}
+
+.team-section .team-card {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.team-section .team-card:hover,
+.team-section .team-card.selected {
+    background: var(--dark);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.team-card span {
+    display: block;
+    color: var(--rust);
+    margin-bottom: 15px;
+}
+
+.team-card h3 {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.team-card p {
+    font-size: .78rem;
+    color: var(--muted);
+}
+
+.team-card.selected p {
+    color: #d5ddd6;
+}
+
+.project-information {
+    background: var(--dark);
+    color: white;
+    padding: 32px;
+    border-radius: 8px;
+}
+
+.project-information h2 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.project-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff35;
+    font-size: .85rem;
+}
+
+.project-details span {
+    color: #d5ddd6;
+    text-align: right;
+}
+
+.acknowledgement {
+    text-align: center;
+    max-width: 850px;
+}
+
+.acknowledgement h2 {
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+.acknowledgement p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+@media(max-width:750px) {
+    .about-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-details p {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .project-details span {
+        text-align: left;
+    }
+}
