@@ -941,3 +941,29 @@ body.light-mode .theme-toggle {
   color: #ffffff !important;
   border-color: #0f172a !important;
 }
+
+/* ==================================
+   LIGHT MODE FIX: FRONTEND DEVELOPMENT PAGE
+================================== */
+body.light-mode [class*="hero"],
+body.light-mode [class*="banner"],
+body.light-mode [class*="fsd"],
+body.light-mode [class*="tech"],
+body.light-mode .bg-slate-900,
+body.light-mode .bg-slate-950,
+body.light-mode .bg-gray-900,
+body.light-mode .bg-navy {
+  background: #f8fafc !important;
+  background-image: none !important;
+  color: #1e293b !important;
+}
+
+/* Keep primary blue CTA button ("Explore technologies") clearly visible */
+body.light-mode [class*="hero"] a.btn,
+body.light-mode [class*="hero"] .cta-btn,
+body.light-mode [class*="hero"] button,
+body.light-mode a[href^="#"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+}
