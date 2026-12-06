@@ -40,88 +40,311 @@
       <p class="eyebrow">02 / DATABASE MANAGEMENT • MEMBER 2 (ARJUN BALGAONKAR)</p>
       <h1>Structured data.<br><em>Normalized to BCNF.</em></h1>
       <p class="lead">
-        Three raw Chicago CSV files are normalized into a 5-table MySQL BCNF schema linking 175,649 crime incidents
-        with 77 community areas, 22 police districts, 326 offense types, and 121 premise locations.
+        Three raw Chicago CSV files are audited for functional dependencies and decomposed step by step through
+        1NF, 2NF, 3NF, and BCNF into a 5-table MySQL 8.0 relational database with enforced keys and constraints.
       </p>
+      <div id="dbLiveBadge" class="db-badge offline">
+        <span class="badge-dot"></span>
+        <span id="dbLiveText">Checking local MySQL 8.0 API (http://127.0.0.1:5000)...</span>
+      </div>
     </section>
 
-    <!-- 1. ER DIAGRAM & BCNF NORMALIZATION IMAGES -->
+    <!-- 1. ORIGINAL UNNORMALIZED RAW DATA -->
     <section class="content-section">
-      <h2 class="section-title">ER Diagram &amp; BCNF Normalization</h2>
+      <h2 class="section-title">1. Original Raw Data (Before Normalization)</h2>
       <p class="section-desc">
-        Removing transitive dependencies (<code>IUCR → Primary Type, Description, FBI Code</code>) and repeated text splits 3 flat files into 5 BCNF tables.
+        Before normalization, Chicago Data Portal records arrived as 3 disconnected flat CSV extracts containing null keys,
+        mixed data types, composite coordinate strings, and repeated text attributes.
+      </p>
+
+      <div class="raw-stats-grid">
+        <article class="raw-stat-card">
+          <span class="pill">RAW CSV 1</span>
+          <h3>crimes_2026.csv</h3>
+          <p class="raw-metric">176,014 rows × 22 cols</p>
+          <ul>
+            <li>791 null <code>Location Description</code> strings &amp; 356 null GPS rows</li>
+            <li>1 null <code>Community Area</code> + 8 orphan FK codes (Area <code>0</code> / District <code>31, 61</code>)</li>
+            <li>23 repeated <code>Case Number</code> values (multi-offense incidents)</li>
+            <li>Transitive dependency: <code>IUCR → Primary Type, Description, FBI Code</code></li>
+          </ul>
+        </article>
+
+        <article class="raw-stat-card">
+          <span class="pill">RAW CSV 2</span>
+          <h3>socioeconomic.csv</h3>
+          <p class="raw-metric">78 rows × 9 cols</p>
+          <ul>
+            <li>Row 77 (<code>CHICAGO</code>) is a city-wide aggregate with <code>NULL</code> PK &amp; hardship</li>
+            <li><code>Community Area Number</code> stored as <code>float64</code> (<code>1.0</code>–<code>77.0</code>)</li>
+            <li>Trailing whitespace in column header <code>'PER CAPITA INCOME '</code></li>
+            <li>No foreign-key link to crime records</li>
+          </ul>
+        </article>
+
+        <article class="raw-stat-card">
+          <span class="pill">RAW CSV 3</span>
+          <h3>Police_Stations.csv</h3>
+          <p class="raw-metric">23 rows × 15 cols</p>
+          <ul>
+            <li>Row 0 (<code>Headquarters</code>) mixes text with integers in <code>DISTRICT</code></li>
+            <li>Null <code>PHONE</code>, <code>FAX</code>, and <code>TTY</code> on Headquarters row</li>
+            <li>Transitive dependency: <code>ZIP → CITY ('Chicago'), STATE ('IL')</code></li>
+            <li>Composite <code>LOCATION</code> string duplicates <code>LATITUDE, LONGITUDE</code></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="filter-row" id="rawTabs">
+        <button class="filter-btn active" data-raw="crimes" type="button">Raw crimes_2026.csv</button>
+        <button class="filter-btn" data-raw="socio" type="button">Raw socioeconomic.csv</button>
+        <button class="filter-btn" data-raw="police" type="button">Raw Police_Stations.csv</button>
+      </div>
+
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead id="rawHead"></thead>
+          <tbody id="rawBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. FUNCTIONAL DEPENDENCIES & CANDIDATE KEYS -->
+    <section class="content-section">
+      <h2 class="section-title">2. Functional Dependencies &amp; Candidate Keys</h2>
+      <p class="section-desc">
+        Every non-trivial functional dependency identified across the 3 raw datasets, showing candidate keys and which FDs violate normal forms.
+      </p>
+
+      <div class="panel table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>FD ID</th>
+              <th>Source Table</th>
+              <th>Determinant → Dependent Attributes</th>
+              <th>Key Status</th>
+              <th>Normalization Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>FD1</code></td>
+              <td><code>crimes_2026</code></td>
+              <td><code>ID</code> → all 21 remaining incident attributes</td>
+              <td><strong>Candidate Key (PK)</strong></td>
+              <td>Valid superkey. <em>Note:</em> <code>Case Number</code> is NOT a key (23 multi-offense duplicates).</td>
+            </tr>
+            <tr class="fd-violation">
+              <td><code>FD2</code></td>
+              <td><code>crimes_2026</code></td>
+              <td><code>IUCR</code> → <code>Primary Type, Description, FBI Code</code></td>
+              <td><span class="tag-warn">Non-Superkey</span></td>
+              <td><strong>Violates 3NF &amp; BCNF</strong> (transitive dependency) → Split into <code>offense_types</code>.</td>
+            </tr>
+            <tr class="fd-violation">
+              <td><code>FD3</code></td>
+              <td><code>crimes_2026</code></td>
+              <td><code>Date</code> → <code>Year</code></td>
+              <td><span class="tag-warn">Non-Superkey</span></td>
+              <td><strong>Derived transitive dependency</strong> → Dropped redundant <code>Year</code> column.</td>
+            </tr>
+            <tr class="fd-violation">
+              <td><code>FD4</code></td>
+              <td><code>crimes_2026</code></td>
+              <td><code>{Latitude, Longitude}</code> → <code>Location</code></td>
+              <td><span class="tag-warn">Non-Superkey</span></td>
+              <td><strong>Violates 1NF (composite) &amp; 3NF</strong> → Dropped <code>Location</code> text &amp; X/Y state-plane coords.</td>
+            </tr>
+            <tr>
+              <td><code>FD5</code></td>
+              <td><code>socioeconomic</code></td>
+              <td><code>Community Area Number</code> → all 7 census metrics &amp; <code>area_name</code></td>
+              <td><strong>Candidate Key (PK)</strong></td>
+              <td>Valid superkey after dropping Row 77 (<code>CHICAGO</code> summary row with NULL key).</td>
+            </tr>
+            <tr>
+              <td><code>FD6</code></td>
+              <td><code>socioeconomic</code></td>
+              <td><code>COMMUNITY AREA NAME</code> → <code>Community Area Number</code></td>
+              <td><strong>Candidate Key (UNIQUE)</strong></td>
+              <td>Alternate superkey enforced via <code>UNIQUE</code> constraint → satisfies BCNF.</td>
+            </tr>
+            <tr>
+              <td><code>FD7</code></td>
+              <td><code>Police_Stations</code></td>
+              <td><code>DISTRICT</code> → <code>district_name, address, zip, phone, lat, lon</code></td>
+              <td><strong>Candidate Key (PK)</strong></td>
+              <td>Valid superkey after removing Row 0 (<code>Headquarters</code>) and casting to <code>INT</code>.</td>
+            </tr>
+            <tr class="fd-violation">
+              <td><code>FD8</code></td>
+              <td><code>Police_Stations</code></td>
+              <td><code>ZIP</code> → <code>CITY, STATE</code></td>
+              <td><span class="tag-warn">Non-Superkey</span></td>
+              <td><strong>Violates 3NF &amp; BCNF</strong> (transitive / constant citywide) → Dropped <code>CITY, STATE</code>.</td>
+            </tr>
+            <tr class="fd-violation">
+              <td><code>FD9</code></td>
+              <td><code>Police_Stations</code></td>
+              <td><code>{LATITUDE, LONGITUDE}</code> → <code>LOCATION</code></td>
+              <td><span class="tag-warn">Non-Superkey</span></td>
+              <td><strong>Violates 1NF &amp; 3NF</strong> → Dropped redundant composite <code>LOCATION</code> string.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. STEP-BY-STEP NORMALIZATION WALKTHROUGH (1NF -> BCNF) -->
+    <section class="content-section">
+      <h2 class="section-title">3. Step-by-Step Decomposition (1NF → 2NF → 3NF → BCNF)</h2>
+      <p class="section-desc">Click each stage to inspect the exact rules checked, anomalies removed, and table splits performed.</p>
+
+      <div class="filter-row" id="normTabs">
+        <button class="filter-btn active" data-step="nf1" type="button">Step 1: 1NF (Atomicity)</button>
+        <button class="filter-btn" data-step="nf2" type="button">Step 2: 2NF (No Partial FDs)</button>
+        <button class="filter-btn" data-step="nf3" type="button">Step 3: 3NF (Table Splits)</button>
+        <button class="filter-btn" data-step="bcnf" type="button">Step 4: BCNF Verification</button>
+      </div>
+
+      <div id="normCard" class="norm-card"></div>
+    </section>
+
+    <!-- 4. TOOL-GENERATED ER DIAGRAMS (BEFORE, AFTER & MYSQL WORKBENCH EER) -->
+    <section class="content-section">
+      <h2 class="section-title">4. ER Diagrams — Before &amp; After Normalization</h2>
+      <p class="section-desc">
+        Created with <strong>draw.io (Crow's Foot ER)</strong> and <strong>MySQL Workbench (Reverse Engineered EER)</strong>. Click any diagram to zoom full-screen.
       </p>
 
       <div class="diagram-grid">
         <figure class="diagram-card">
-          <img src="../assets/images/before_unnormalized_schema.png" alt="Before normalization diagram of 3 raw Chicago CSV files showing transitive dependencies and null rows">
-          <figcaption><strong>Before (3 Raw CSVs):</strong> Transitive dependencies, repeated premise strings, and no foreign keys.</figcaption>
+          <img src="../assets/images/before.png" alt="Before normalization draw.io ER diagram showing 3 unlinked raw CSV tables with transitive dependencies and mixed types">
+          <figcaption><strong>Before (draw.io — 3 Raw CSVs):</strong> Disconnected flat files, mixed text/int keys, composite strings, and transitive dependencies.</figcaption>
         </figure>
         <figure class="diagram-card">
-          <img src="../assets/images/after_bcnf_schema.png" alt="After normalization ER diagram of 5 BCNF MySQL tables connected via 1 to N foreign keys">
-          <figcaption><strong>After (5 BCNF Tables):</strong> Star schema with 4 reference tables linked via 1:N foreign keys to <code>crime_incidents</code>.</figcaption>
+          <img src="../assets/images/after.png" alt="After normalization draw.io ER diagram showing 5 BCNF tables with PK, FK, 1:N cardinality, and total vs partial participation">
+          <figcaption><strong>After (draw.io — 5 BCNF Tables):</strong> Normalized star schema with explicit <code>1:N</code> cardinality and total/partial participation.</figcaption>
         </figure>
+      </div>
+
+      <figure class="diagram-card eer-wide">
+        <img class="eer-light-bg" src="../assets/images/after2.png" alt="MySQL Workbench Reverse-Engineered EER Diagram generated directly from chicago_crime_db">
+        <figcaption><strong>MySQL Workbench EER Diagram (Reverse-Engineered from Live <code>chicago_crime_db</code>):</strong> Direct physical verification of all 5 tables, data types, Primary Keys, and 4 Foreign Key relationships in MySQL 8.0.</figcaption>
+      </figure>
+
+      <!-- Cardinality & Participation Matrix -->
+      <div class="panel table-wrap" style="margin-top: 18px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Relationship</th>
+              <th>Parent Entity (1)</th>
+              <th>Child Entity (N)</th>
+              <th>Cardinality</th>
+              <th>Participation (Parent / Child)</th>
+              <th>Foreign Key Constraint</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>occurs_in</code></td>
+              <td><code>community_areas</code></td>
+              <td><code>crime_incidents</code></td>
+              <td><strong>1 : N</strong></td>
+              <td>Partial (0..N) / <strong>Total (1..1)</strong></td>
+              <td><code>fk_crime_area</code> (<code>NOT NULL</code>)</td>
+            </tr>
+            <tr>
+              <td><code>patrolled_by</code></td>
+              <td><code>police_districts</code></td>
+              <td><code>crime_incidents</code></td>
+              <td><strong>1 : N</strong></td>
+              <td>Partial (0..N) / <strong>Total (1..1)</strong></td>
+              <td><code>fk_crime_district</code> (<code>NOT NULL</code>)</td>
+            </tr>
+            <tr>
+              <td><code>classified_as</code></td>
+              <td><code>offense_types</code></td>
+              <td><code>crime_incidents</code></td>
+              <td><strong>1 : N</strong></td>
+              <td>Partial (0..N) / <strong>Total (1..1)</strong></td>
+              <td><code>fk_crime_offense</code> (<code>NOT NULL</code>)</td>
+            </tr>
+            <tr>
+              <td><code>happens_at</code></td>
+              <td><code>location_types</code></td>
+              <td><code>crime_incidents</code></td>
+              <td><strong>1 : N</strong></td>
+              <td>Partial (0..N) / <strong>Total (1..1)</strong></td>
+              <td><code>fk_crime_location</code> (<code>NOT NULL</code>)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 2. RELATIONAL SCHEMA (PRIMARY & FOREIGN KEYS) -->
+    <!-- 5. FINAL RELATIONAL SCHEMA & CONSTRAINTS -->
     <section class="content-section">
-      <h2 class="section-title">Relational Schema (Tables, PK &amp; FK)</h2>
-      <p class="section-desc">Every table enforces Primary Key uniqueness and Foreign Key referential integrity in MySQL.</p>
+      <h2 class="section-title">5. Final 5-Table BCNF Relational Schema (MySQL 8.0)</h2>
+      <p class="section-desc">
+        Implemented in <code>dbms/schema.sql</code> using all 6 required constraints: <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, and <code>DEFAULT</code>.
+      </p>
 
       <div class="schema-grid">
         <article class="schema-card">
-          <span class="pill">77 ROWS</span>
+          <span class="pill" data-count-table="community_areas">77 ROWS</span>
           <h3>community_areas</h3>
-          <p>community_area_id <b>PK</b></p>
-          <p>area_name, hardship_index</p>
-          <p>per_capita_income, pct_below_poverty</p>
-          <p>pct_unemployed, pct_no_hs_diploma</p>
+          <p>community_area_id <b>PK, CHECK</b></p>
+          <p>area_name <b>NOT NULL, UNIQUE</b></p>
+          <p>pct_housing_crowded, pct_below_poverty <b>DEFAULT 0</b></p>
+          <p>per_capita_income, hardship_index <b>CHECK</b></p>
         </article>
 
         <article class="schema-card">
-          <span class="pill">22 ROWS</span>
+          <span class="pill" data-count-table="police_districts">22 ROWS</span>
           <h3>police_districts</h3>
-          <p>district_id <b>PK</b></p>
-          <p>district_name, address</p>
-          <p>zip_code, phone</p>
-          <p>latitude, longitude</p>
+          <p>district_id <b>PK, CHECK</b></p>
+          <p>district_name <b>NOT NULL, UNIQUE</b></p>
+          <p>address, zip_code, phone <b>DEFAULT</b></p>
+          <p>latitude, longitude <b>CHECK</b></p>
         </article>
 
         <article class="schema-card">
-          <span class="pill">326 ROWS</span>
+          <span class="pill" data-count-table="offense_types">326 ROWS</span>
           <h3>offense_types</h3>
           <p>iucr_code <b>PK</b></p>
-          <p>primary_type</p>
-          <p>description</p>
-          <p>fbi_code</p>
+          <p>primary_type <b>NOT NULL</b></p>
+          <p>description <b>NOT NULL</b></p>
+          <p>fbi_code <b>DEFAULT '00'</b></p>
         </article>
 
         <article class="schema-card">
-          <span class="pill">121 ROWS</span>
+          <span class="pill" data-count-table="location_types">121 ROWS</span>
           <h3>location_types</h3>
-          <p>location_type_id <b>PK</b></p>
-          <p>location_description <b>UNIQUE</b></p>
+          <p>location_type_id <b>PK, CHECK</b></p>
+          <p>location_description <b>UNIQUE, DEFAULT</b></p>
         </article>
 
         <article class="schema-card main-table">
-          <span class="pill">FACT TABLE • 175,649 ROWS</span>
+          <span class="pill" data-count-table="crime_incidents">FACT TABLE • 175,649 ROWS</span>
           <h3>crime_incidents</h3>
-          <p>incident_id <b>PK</b></p>
-          <p>community_area_id → community_areas <b>FK</b></p>
-          <p>district_id → police_districts <b>FK</b></p>
-          <p>iucr_code → offense_types <b>FK</b></p>
-          <p>location_type_id → location_types <b>FK</b></p>
-          <p>case_number, incident_date, block, arrest, domestic</p>
+          <p>incident_id <b>PK, CHECK</b></p>
+          <p>community_area_id → community_areas <b>FK, NOT NULL</b></p>
+          <p>district_id → police_districts <b>FK, NOT NULL</b></p>
+          <p>iucr_code → offense_types <b>FK, NOT NULL</b></p>
+          <p>location_type_id → location_types <b>FK, NOT NULL</b></p>
+          <p>case_number, incident_date, block, arrest, domestic, beat, ward, lat, lon <b>CHECK, DEFAULT</b></p>
         </article>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE COLUMN DEFINITIONS (JS TABS) -->
+    <!-- 6. INTERACTIVE COLUMN & CONSTRAINT DEFINITIONS -->
     <section class="content-section">
-      <h2 class="section-title">Table Column Definitions</h2>
+      <h2 class="section-title">6. Table Column &amp; Constraint Definitions</h2>
       <p class="section-desc">
-        Select a table to inspect its MySQL data types and key constraints, or open <a href="query-lab.html">Query Lab →</a> for sample rows and SQL queries.
+        Select a table to inspect every column's MySQL 8.0 data type and constraint, or open <a href="query-lab.html">Query Lab →</a> to run live SQL against MySQL.
       </p>
 
       <div class="filter-row" id="schemaTabs">
@@ -138,7 +361,7 @@
             <tr>
               <th>Column</th>
               <th>Data Type</th>
-              <th>Key</th>
+              <th>Constraints</th>
               <th>Description</th>
             </tr>
           </thead>
@@ -147,15 +370,17 @@
       </div>
     </section>
   </main>
+
   <!-- FULL-SCREEN ER DIAGRAM VIEWER -->
   <div id="imgModal" class="img-modal hidden" role="dialog" aria-label="Full screen diagram">
     <button id="closeModal" class="modal-close" type="button" aria-label="Close">✕</button>
     <img id="modalImg" src="" alt="Full screen ER diagram">
     <p id="modalCaption" class="modal-caption"></p>
   </div>
+
   <footer class="site-footer">
     <span>Chicago Crime &amp; Safety Tracker • Member 2 (Arjun Balgaonkar)</span>
-    <a href="query-lab.html">Next: Sample Data &amp; Query Lab →</a>
+    <a href="query-lab.html">Next: Live MySQL Query Lab →</a>
   </footer>
 
   <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>

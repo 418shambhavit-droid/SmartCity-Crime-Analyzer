@@ -13,6 +13,161 @@ html, body {
   font-weight: 400;
 }
 
+/* Live MySQL Connection Badge */
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #3a4a43;
+  background: #17211d;
+  color: #dce9dd;
+}
+
+.db-badge.online {
+  border-color: #2f855a;
+  background: rgba(47, 133, 90, 0.18);
+  color: #9ae6b4;
+}
+
+.db-badge.offline {
+  border-color: #b77a52;
+  background: rgba(183, 122, 82, 0.16);
+  color: #f6d5b0;
+}
+
+.badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Raw CSV Summary Cards */
+.raw-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 20px;
+}
+
+.raw-stat-card {
+  background: #17211d;
+  border: 1px solid #3a4a43;
+  border-radius: 8px;
+  padding: 16px;
+  color: #dce9dd;
+}
+
+.raw-stat-card h3 {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  margin: 8px 0 4px;
+  color: #ffffff;
+}
+
+.raw-metric {
+  font: 600 0.85rem Consolas, monospace;
+  color: #e09f7d;
+  margin: 0 0 10px;
+}
+
+.raw-stat-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #cbd7cd;
+}
+
+.raw-stat-card li {
+  margin-bottom: 4px;
+}
+
+/* FD Violation Highlighting */
+.fd-violation td {
+  background: rgba(200, 90, 50, 0.08);
+}
+
+.tag-warn {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(200, 90, 50, 0.25);
+  color: #f5a989;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Normalization Stepper Card */
+.norm-card {
+  background: #17211d;
+  border: 1px solid #3a4a43;
+  border-left: 4px solid var(--rust, #c85a32);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 12px;
+  color: #dce9dd;
+}
+
+.norm-card h3 {
+  font-family: Georgia, serif;
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.norm-rule {
+  font-size: 0.9rem;
+  color: #e09f7d;
+  margin: 0 0 14px;
+}
+
+.norm-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.norm-box {
+  background: #202b27;
+  border: 1px solid #2e3d37;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.norm-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e09f7d;
+}
+
+.norm-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #dce9dd;
+}
+
+.norm-outcome {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(47, 133, 90, 0.16);
+  border: 1px solid #2f855a;
+  color: #b7f0ca;
+  font-size: 0.86rem;
+}
+
+/* ER Diagrams */
 .diagram-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -33,10 +188,19 @@ html, body {
 .diagram-card img {
   width: 100%;
   height: auto;
+  max-height: 460px;
+  object-fit: contain;
   border-radius: 6px;
   display: block;
   cursor: zoom-in;
+  background: #101614;
   transition: transform 0.2s ease;
+}
+
+.diagram-card img.eer-light-bg {
+  background: #ffffff;
+  padding: 8px;
+  max-height: 520px;
 }
 
 .diagram-card img:hover {
@@ -50,6 +214,11 @@ html, body {
   color: #b8c4bb;
 }
 
+.eer-wide {
+  margin-top: 16px;
+}
+
+/* Schema Cards */
 .schema-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -91,7 +260,6 @@ html, body {
   grid-column: span 2;
 }
 
-/* Mobile-safe horizontal scroll for tables */
 .table-wrap {
   width: 100%;
   max-width: 100%;
@@ -121,6 +289,7 @@ html, body {
   max-height: 82vh;
   border-radius: 8px;
   border: 1px solid #506057;
+  background: #ffffff;
 }
 
 .modal-caption {
@@ -146,6 +315,8 @@ html, body {
 }
 
 @media (max-width: 850px) {
+  .raw-stats-grid,
+  .norm-columns,
   .diagram-grid,
   .schema-grid {
     grid-template-columns: minmax(0, 1fr);

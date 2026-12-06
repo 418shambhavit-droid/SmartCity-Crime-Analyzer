@@ -13,16 +13,73 @@ html, body {
   font-weight: 400;
 }
 
+/* Live MySQL Connection Badge */
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #3a4a43;
+  background: #17211d;
+  color: #dce9dd;
+}
+
+.db-badge.online {
+  border-color: #2f855a;
+  background: rgba(47, 133, 90, 0.18);
+  color: #9ae6b4;
+}
+
+.db-badge.offline {
+  border-color: #b77a52;
+  background: rgba(183, 122, 82, 0.16);
+  color: #f6d5b0;
+}
+
+.badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Explorer Controls */
+.explorer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
 .table-search {
   width: 100%;
   max-width: 360px;
   padding: 9px 12px;
-  margin-bottom: 12px;
   border: 1px solid #3a4a43;
   border-radius: 6px;
   background: #17211d;
   color: #e7eee8;
   font-size: 0.88rem;
+}
+
+.row-limit {
+  padding: 9px 12px;
+  border: 1px solid #3a4a43;
+  border-radius: 6px;
+  background: #17211d;
+  color: #e7eee8;
+  font-size: 0.85rem;
+}
+
+.explorer-meta {
+  font-size: 0.82rem;
+  color: #9eb2a4;
 }
 
 .table-wrap {
@@ -32,9 +89,10 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 
+/* SQL Playground Layout */
 .query-layout {
   display: grid;
-  grid-template-columns: 245px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 18px;
   margin-top: 20px;
 }
@@ -57,7 +115,7 @@ html, body {
 .query-preset {
   display: block;
   width: 100%;
-  padding: 11px 12px;
+  padding: 10px 12px;
   margin-bottom: 8px;
   text-align: left;
   border: 1px solid #3a4a43;
@@ -94,8 +152,8 @@ html, body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
 }
 
 .toolbar-actions {
@@ -115,26 +173,48 @@ html, body {
   font-weight: 600;
 }
 
+.run-btn {
+  background: #2f855a;
+}
+
+.run-btn:hover {
+  background: #276749;
+}
+
 .copy-btn {
   background: #53665a;
 }
 
-.sql-display {
+.sql-editor {
+  width: 100%;
   background: #17211d;
   border: 1px solid #506057;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 12px;
   margin: 14px 0 8px;
-  max-width: 100%;
-  overflow-x: auto;
-  font: 0.82rem/1.6 Consolas, monospace;
+  font: 0.84rem/1.6 Consolas, monospace;
   color: #dce9dd;
+  resize: vertical;
+}
+
+.sql-editor:focus {
+  outline: none;
+  border-color: #e09f7d;
 }
 
 .query-status {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: #b8c4bb;
   margin: 0 0 14px;
+}
+
+.query-status.err {
+  color: #feb2b2;
+  font-weight: 600;
+}
+
+.query-status.ok {
+  color: #9ae6b4;
 }
 
 .output-box {
@@ -143,7 +223,8 @@ html, body {
   border-radius: 6px;
   padding: 12px;
   max-width: 100%;
-  overflow-x: auto;
+  max-height: 420px;
+  overflow: auto;
 }
 
 .output-box table {
@@ -157,10 +238,14 @@ html, body {
   text-align: left;
   padding: 8px 10px;
   border-bottom: 1px solid #2e3d37;
+  white-space: nowrap;
 }
 
 .output-box th {
   color: #e09f7d;
+  position: sticky;
+  top: 0;
+  background: #17211d;
 }
 
 .hidden {
@@ -176,7 +261,7 @@ html, body {
     padding: 12px;
   }
 
-  .sql-display {
-    font-size: 0.76rem;
+  .sql-editor {
+    font-size: 0.78rem;
   }
 }
