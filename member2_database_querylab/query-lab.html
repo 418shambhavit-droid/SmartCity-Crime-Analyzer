@@ -37,11 +37,11 @@
 
   <main>
     <section class="page-hero query-hero">
-      <p class="eyebrow">02 / DATABASE &amp; SQL • MEMBER 2 (ARJUN BALGAONKAR)</p>
-      <h1>Query Lab.<br><em>Live MySQL 8.0 Explorer &amp; SQL Runner.</em></h1>
+      <p class="eyebrow">02 / LIVE MYSQL 8.0 WORKBENCH • MEMBER 2 (ARJUN BALGAONKAR)</p>
+      <h1>Query Lab.<br><em>Live SQL Runner &amp; 5-Table Explorer.</em></h1>
       <p class="lead">
-        Browse live records across all 5 normalized BCNF tables and execute custom MySQL 8.0 queries covering
-        multi-table JOINs, aggregations, HAVING clauses, and nested subqueries.
+        Execute real-time MySQL 8.0 queries directly against all 175,649 BCNF-normalized records — covering multi-table
+        JOINs, GROUP BY, HAVING, subqueries, and live schema/constraint verification.
       </p>
       <div id="apiBadge" class="db-badge offline">
         <span class="badge-dot"></span>
@@ -49,12 +49,20 @@
       </div>
     </section>
 
-    <!-- 1. LIVE SQL PLAYGROUND & PRESET QUERIES -->
+    <!-- 1. LIVE SQL PLAYGROUND & VIVA VERIFICATION BAR -->
     <section class="content-section">
       <h2 class="section-title">Live MySQL 8.0 SQL Query Runner</h2>
       <p class="section-desc">
-        Pick a preset analytical query or edit/type any read-only <code>SELECT</code>, <code>SHOW</code>, or <code>DESCRIBE</code> query and click <strong>Run Live SQL</strong> (or press <code>Ctrl + Enter</code>).
+        Pick a preset query, click a <strong>Viva Quick-Verify</strong> button, or type any custom read-only SQL query and press <strong>Run Live SQL</strong> (<code>Ctrl + Enter</code>).
       </p>
+
+      <div class="viva-bar" id="vivaChecks">
+        <span class="viva-label">VIVA QUICK-VERIFY:</span>
+        <button class="viva-btn" data-viva="0" type="button">SHOW TABLES</button>
+        <button class="viva-btn" data-viva="1" type="button">DESCRIBE crime_incidents</button>
+        <button class="viva-btn" data-viva="2" type="button">Verify All 5 Row Counts</button>
+        <button class="viva-btn" data-viva="3" type="button">Verify All Constraints (PK/FK/UNIQUE/CHECK)</button>
+      </div>
 
       <div class="query-layout">
         <aside class="query-sidebar" id="queryPresets">
@@ -71,7 +79,7 @@
 
         <div class="query-workspace">
           <div class="query-toolbar">
-            <span>MYSQL 8.0 EDITOR • <code>chicago_crime_db</code></span>
+            <span>MYSQL 8.0 EDITOR • <code>chicago_crime_db</code> (READ-ONLY)</span>
             <div class="toolbar-actions">
               <button class="action-btn run-btn" id="runSql" type="button">▶ Run Live SQL</button>
               <button class="action-btn" id="toggleOutput" type="button">Hide Output</button>
@@ -96,16 +104,16 @@
     <section class="content-section">
       <h2 class="section-title">Live 5-Table Database Explorer</h2>
       <p class="section-desc">
-        Switch between any of the 5 normalized tables (or the 4-way joined incident view) and search live rows directly from MySQL 8.0.
+        Browse and search real rows across all 5 BCNF tables or the 4-way joined incident view directly from MySQL 8.0.
       </p>
 
       <div class="filter-row" id="tableTabs">
-        <button class="filter-btn active" data-table="crime_incidents_joined" type="button">crime_incidents (Joined)</button>
+        <button class="filter-btn active" data-table="crime_incidents_joined" type="button">crime_incidents (4-Way JOIN)</button>
         <button class="filter-btn" data-table="community_areas" type="button">community_areas (77)</button>
         <button class="filter-btn" data-table="police_districts" type="button">police_districts (22)</button>
         <button class="filter-btn" data-table="offense_types" type="button">offense_types (326)</button>
         <button class="filter-btn" data-table="location_types" type="button">location_types (121)</button>
-        <button class="filter-btn" data-table="crime_incidents" type="button">crime_incidents (Raw FK)</button>
+        <button class="filter-btn" data-table="crime_incidents" type="button">crime_incidents (Raw FKs)</button>
       </div>
 
       <div class="explorer-controls">
@@ -129,7 +137,7 @@
 
   <footer class="site-footer">
     <span>Chicago Crime &amp; Safety Tracker • Member 2 (Arjun Balgaonkar)</span>
-    <a href="database.html">← Back to Database Schema &amp; BCNF</a>
+    <a href="database.html">&larr; Back to Database Architecture &amp; BCNF</a>
   </footer>
 
   <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>

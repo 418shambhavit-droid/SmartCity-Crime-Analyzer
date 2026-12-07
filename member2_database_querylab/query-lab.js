@@ -1,9 +1,8 @@
-/* MEMBER 2 — QUERY LAB JS (Live MySQL 8.0 Query Runner + 5-Table Live Explorer + Offline Fallback) */
+/* MEMBER 2 — QUERY LAB JS (Live MySQL 8.0 Runner + Viva Quick-Verify + 5-Table Live Explorer + Offline Fallback) */
 document.addEventListener("DOMContentLoaded", function () {
   const API_BASE = "http://127.0.0.1:5000";
   let isLive = false;
   let activeTable = "crime_incidents_joined";
-  let activePresetIdx = 0;
 
   const apiBadge = document.getElementById("apiBadge");
   const apiBadgeText = document.getElementById("apiBadgeText");
@@ -13,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const statusText = document.getElementById("queryStatus");
   const outputBox = document.getElementById("outputBox");
   const presetBtns = document.querySelectorAll("#queryPresets .query-preset");
+  const vivaBtns = document.querySelectorAll("#vivaChecks .viva-btn");
 
   const explorerHead = document.getElementById("explorerHead");
   const explorerBody = document.getElementById("explorerBody");
@@ -23,14 +23,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function esc(val) {
     if (val === null || val === undefined) return "NULL";
-    return String(val)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(val).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  /* Verified offline fallback snapshots (used only when Flask API isn't running on GitHub Pages) */
+  /* Offline fallback snapshots for Table Explorer */
   const fallbackTables = {
     crime_incidents_joined: {
       headers: ["incident_id", "incident_date", "primary_type", "location_description", "area_name", "district_id", "arrest", "domestic"],
@@ -74,13 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     location_types: {
       headers: ["location_type_id", "location_description"],
-      rows: [
-        [17, "APARTMENT"],
-        [87, "RESIDENCE"],
-        [98, "SIDEWALK"],
-        [106, "STREET"],
-        [116, "UNKNOWN"]
-      ]
+      rows: [[17, "APARTMENT"], [87, "RESIDENCE"], [98, "SIDEWALK"], [106, "STREET"], [116, "UNKNOWN"]]
     },
     crime_incidents: {
       headers: ["incident_id", "case_number", "incident_date", "iucr_code", "location_type_id", "district_id", "community_area_id", "arrest"],
@@ -92,7 +82,68 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   };
 
-  /* 8 Preset MySQL 8.0 Queries */
+  /* 4 Viva Quick-Verify Queries */
+  const vivaQueries = [
+    {
+      sql: `SHOW TABLES;`,
+      headers: ["Tables_in_chicago_crime_db"],
+      rows: [["community_areas"], ["crime_incidents"], ["location_types"], ["offense_types"], ["police_districts"]]
+    },
+    {
+      sql: `DESCRIBE crime_incidents;`,
+      headers: ["Field", "Type", "Null", "Key", "Default"],
+      rows: [
+        ["incident_id", "int", "NO", "PRI", "NULL"],
+        ["case_number", "varchar(16)", "NO", "", "NULL"],
+        ["incident_date", "datetime", "NO", "", "NULL"],
+        ["block", "varchar(100)", "NO", "", "UNKNOWN BLOCK"],
+        ["iucr_code", "varchar(10)", "NO", "MUL", "NULL"],
+        ["location_type_id", "int", "NO", "MUL", "NULL"],
+        ["arrest", "tinyint(1)", "NO", "", "0"],
+        ["domestic", "tinyint(1)", "NO", "", "0"],
+        ["district_id", "int", "NO", "MUL", "NULL"],
+        ["community_area_id", "int", "NO", "MUL", "NULL"]
+      ]
+    },
+    {
+      sql: `SELECT 'community_areas' AS table_name, COUNT(*) AS row_count FROM community_areas
+UNION ALL SELECT 'police_districts', COUNT(*) FROM police_districts
+UNION ALL SELECT 'offense_types', COUNT(*) FROM offense_types
+UNION ALL SELECT 'location_types', COUNT(*) FROM location_types
+UNION ALL SELECT 'crime_incidents', COUNT(*) FROM crime_incidents;`,
+      headers: ["table_name", "row_count"],
+      rows: [
+        ["community_areas", "77"],
+        ["police_districts", "22"],
+        ["offense_types", "326"],
+        ["location_types", "121"],
+        ["crime_incidents", "175649"]
+      ]
+    },
+    {
+      sql: `SELECT TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
+WHERE TABLE_SCHEMA = 'chicago_crime_db'
+ORDER BY TABLE_NAME, CONSTRAINT_TYPE;`,
+      headers: ["TABLE_NAME", "CONSTRAINT_NAME", "CONSTRAINT_TYPE"],
+      rows: [
+        ["community_areas", "PRIMARY", "PRIMARY KEY"],
+        ["community_areas", "area_name", "UNIQUE"],
+        ["community_areas", "chk_hardship_rng", "CHECK"],
+        ["crime_incidents", "PRIMARY", "PRIMARY KEY"],
+        ["crime_incidents", "fk_crime_area", "FOREIGN KEY"],
+        ["crime_incidents", "fk_crime_district", "FOREIGN KEY"],
+        ["crime_incidents", "fk_crime_location", "FOREIGN KEY"],
+        ["crime_incidents", "fk_crime_offense", "FOREIGN KEY"],
+        ["crime_incidents", "chk_arrest_flag", "CHECK"],
+        ["location_types", "location_description", "UNIQUE"],
+        ["offense_types", "PRIMARY", "PRIMARY KEY"],
+        ["police_districts", "district_name", "UNIQUE"]
+      ]
+    }
+  ];
+
+  /* 8 Analytical Preset Queries */
   const queries = [
     {
       sql: `SELECT o.primary_type,
@@ -104,13 +155,7 @@ GROUP BY o.primary_type
 ORDER BY total_incidents DESC
 LIMIT 5;`,
       headers: ["primary_type", "total_incidents", "share_pct"],
-      rows: [
-        ["THEFT", "37964", "21.61"],
-        ["BATTERY", "32394", "18.44"],
-        ["CRIMINAL DAMAGE", "19237", "10.95"],
-        ["ASSAULT", "15974", "9.09"],
-        ["MOTOR VEHICLE THEFT", "13823", "7.87"]
-      ]
+      rows: [["THEFT", "37964", "21.61"], ["BATTERY", "32394", "18.44"], ["CRIMINAL DAMAGE", "19237", "10.95"], ["ASSAULT", "15974", "9.09"], ["MOTOR VEHICLE THEFT", "13823", "7.87"]]
     },
     {
       sql: `SELECT CASE WHEN arrest = 1 THEN 'Arrest Made' ELSE 'No Arrest' END AS arrest_status,
@@ -119,10 +164,7 @@ LIMIT 5;`,
 FROM crime_incidents
 GROUP BY arrest;`,
       headers: ["arrest_status", "total_incidents", "percentage"],
-      rows: [
-        ["No Arrest", "148423", "84.50"],
-        ["Arrest Made", "27226", "15.50"]
-      ]
+      rows: [["No Arrest", "148423", "84.50"], ["Arrest Made", "27226", "15.50"]]
     },
     {
       sql: `SELECT MONTHNAME(incident_date) AS month_name,
@@ -132,13 +174,7 @@ WHERE MONTH(incident_date) <= 9
 GROUP BY MONTH(incident_date), MONTHNAME(incident_date)
 ORDER BY total_incidents DESC;`,
       headers: ["month_name", "total_incidents"],
-      rows: [
-        ["July", "21244"],
-        ["May", "21128"],
-        ["August", "20775"],
-        ["June", "20025"],
-        ["February", "16524"]
-      ]
+      rows: [["July", "21244"], ["May", "21128"], ["August", "20775"], ["June", "20025"], ["February", "16524"]]
     },
     {
       sql: `SELECT CASE WHEN domestic = 1 THEN 'Domestic' ELSE 'Non-Domestic' END AS incident_type,
@@ -147,10 +183,7 @@ ORDER BY total_incidents DESC;`,
 FROM crime_incidents
 GROUP BY domestic;`,
       headers: ["incident_type", "total_incidents", "arrest_rate_pct"],
-      rows: [
-        ["Non-Domestic", "141795", "15.33"],
-        ["Domestic", "33854", "16.21"]
-      ]
+      rows: [["Non-Domestic", "141795", "15.33"], ["Domestic", "33854", "16.21"]]
     },
     {
       sql: `SELECT a.area_name,
@@ -163,13 +196,7 @@ GROUP BY a.area_name, a.hardship_index, a.per_capita_income
 ORDER BY total_incidents DESC
 LIMIT 5;`,
       headers: ["area_name", "hardship_index", "per_capita_income", "total_incidents"],
-      rows: [
-        ["Austin", "73", "15957", "8883"],
-        ["Near West Side", "15", "44689", "7942"],
-        ["Near North Side", "1", "88669", "7892"],
-        ["South Shore", "55", "19398", "6293"],
-        ["Loop", "3", "65526", "6035"]
-      ]
+      rows: [["Austin", "73", "15957", "8883"], ["Near West Side", "15", "44689", "7942"], ["Near North Side", "1", "88669", "7892"], ["South Shore", "55", "19398", "6293"], ["Loop", "3", "65526", "6035"]]
     },
     {
       sql: `SELECT a.area_name,
@@ -185,13 +212,7 @@ HAVING COUNT(i.incident_id) > (
 )
 ORDER BY total_incidents DESC;`,
       headers: ["area_name", "hardship_index", "total_incidents"],
-      rows: [
-        ["Austin", "73", "8883"],
-        ["Humboldt Park", "85", "5119"],
-        ["North Lawndale", "87", "4852"],
-        ["West Englewood", "89", "4210"],
-        ["Englewood", "94", "3980"]
-      ]
+      rows: [["Austin", "73", "8883"], ["Humboldt Park", "85", "5119"], ["North Lawndale", "87", "4852"], ["West Englewood", "89", "4210"], ["Englewood", "94", "3980"]]
     },
     {
       sql: `SELECT d.district_id,
@@ -204,12 +225,7 @@ GROUP BY d.district_id, d.district_name
 ORDER BY arrest_rate_pct DESC
 LIMIT 8;`,
       headers: ["district_id", "district_name", "total_incidents", "arrest_rate_pct"],
-      rows: [
-        ["11", "Harrison", "11250", "24.85"],
-        ["15", "Austin", "6480", "21.40"],
-        ["7", "Englewood", "8920", "19.75"],
-        ["10", "Ogden", "7610", "18.90"]
-      ]
+      rows: [["11", "Harrison", "11250", "24.85"], ["15", "Austin", "6480", "21.40"], ["7", "Englewood", "8920", "19.75"], ["10", "Ogden", "7610", "18.90"]]
     },
     {
       sql: `SELECT l.location_description,
@@ -221,12 +237,7 @@ GROUP BY l.location_description
 ORDER BY total_incidents DESC
 LIMIT 8;`,
       headers: ["location_description", "total_incidents", "arrest_rate_pct"],
-      rows: [
-        ["STREET", "49042", "11.20"],
-        ["APARTMENT", "34380", "14.85"],
-        ["RESIDENCE", "20410", "12.90"],
-        ["SIDEWALK", "8815", "28.60"]
-      ]
+      rows: [["STREET", "49042", "11.20"], ["APARTMENT", "34380", "14.85"], ["RESIDENCE", "20410", "12.90"], ["SIDEWALK", "8815", "28.60"]]
     }
   ];
 
@@ -236,25 +247,21 @@ LIMIT 8;`,
       bodyEl.innerHTML = `<tr><td colspan="${Math.max(headers.length, 1)}">No matching rows returned.</td></tr>`;
       return;
     }
-    bodyEl.innerHTML = rows
-      .map((r) => "<tr>" + r.map((c) => `<td>${esc(c)}</td>`).join("") + "</tr>")
-      .join("");
+    bodyEl.innerHTML = rows.map((r) => "<tr>" + r.map((c) => `<td>${esc(c)}</td>`).join("") + "</tr>").join("");
   }
 
-  /* Execute SQL against live Flask -> MySQL 8.0 API */
-  async function executeSql(fallbackIndex = null) {
+  async function executeSql(fallbackObj = null) {
     const sql = sqlEditor.value.trim();
     if (!sql) return;
 
     statusText.className = "query-status";
     if (!isLive) {
-      if (fallbackIndex !== null && queries[fallbackIndex]) {
-        const q = queries[fallbackIndex];
-        renderTable(outputHead, outputBody, q.headers, q.rows);
-        statusText.textContent = "Showing verified static snapshot (start `python dbms/app.py` to execute live MySQL queries).";
+      if (fallbackObj) {
+        renderTable(outputHead, outputBody, fallbackObj.headers, fallbackObj.rows);
+        statusText.textContent = "Showing verified static snapshot (start `python dbms/app.py` to execute live on MySQL 8.0).";
       } else {
         statusText.className = "query-status err";
-        statusText.textContent = "Live MySQL API is offline. Start `python dbms/app.py` on your laptop to run custom SQL.";
+        statusText.textContent = "Live MySQL API is offline. Start `python dbms/app.py` locally to run custom SQL.";
       }
       return;
     }
@@ -276,15 +283,14 @@ LIMIT 8;`,
       outputBox.classList.remove("hidden");
       document.getElementById("toggleOutput").textContent = "Hide Output";
       statusText.className = "query-status ok";
-      const truncMsg = data.truncated ? " (capped at 500 rows)" : "";
-      statusText.textContent = `Live MySQL 8.0 result: ${data.row_count} row(s) returned in ${data.elapsed_ms} ms${truncMsg}.`;
-    } catch (err) {
+      const trunc = data.truncated ? " (capped at 500 rows)" : "";
+      statusText.textContent = `Live MySQL 8.0 result: ${data.row_count} row(s) returned in ${data.elapsed_ms} ms${trunc}.`;
+    } catch {
       statusText.className = "query-status err";
       statusText.textContent = `Could not reach Flask API at ${API_BASE}. Is python dbms/app.py running?`;
     }
   }
 
-  /* Load & Search Live Table Explorer */
   async function loadExplorer() {
     const search = tableSearch.value.trim();
     const limit = rowLimit.value;
@@ -292,9 +298,7 @@ LIMIT 8;`,
     if (!isLive) {
       const fb = fallbackTables[activeTable] || fallbackTables.crime_incidents_joined;
       const kw = search.toLowerCase();
-      const filtered = kw
-        ? fb.rows.filter((r) => r.join(" ").toLowerCase().includes(kw))
-        : fb.rows;
+      const filtered = kw ? fb.rows.filter((r) => r.join(" ").toLowerCase().includes(kw)) : fb.rows;
       renderTable(explorerHead, explorerBody, fb.headers, filtered);
       explorerMeta.textContent = `Static preview (${filtered.length} rows)`;
       return;
@@ -316,18 +320,27 @@ LIMIT 8;`,
     }
   }
 
-  /* Wire Preset Buttons */
-  presetBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      presetBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activePresetIdx = Number(btn.dataset.index);
-      sqlEditor.value = queries[activePresetIdx].sql;
-      executeSql(activePresetIdx);
-    });
-  });
+  /* Wire Analytical Presets */
+  presetBtns.forEach((btn) => btn.addEventListener("click", () => {
+    presetBtns.forEach((b) => b.classList.remove("active"));
+    vivaBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const q = queries[Number(btn.dataset.index)];
+    sqlEditor.value = q.sql;
+    executeSql(q);
+  }));
 
-  /* Run Live SQL Button + Ctrl+Enter shortcut */
+  /* Wire Viva Quick-Verify Buttons */
+  vivaBtns.forEach((btn) => btn.addEventListener("click", () => {
+    presetBtns.forEach((b) => b.classList.remove("active"));
+    vivaBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const q = vivaQueries[Number(btn.dataset.viva)];
+    sqlEditor.value = q.sql;
+    executeSql(q);
+  }));
+
+  /* Run Live SQL + Ctrl+Enter */
   document.getElementById("runSql").addEventListener("click", () => executeSql(null));
   sqlEditor.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -348,21 +361,17 @@ LIMIT 8;`,
     navigator.clipboard.writeText(sqlEditor.value);
     const prev = statusText.textContent;
     statusText.textContent = "SQL query copied to clipboard!";
-    setTimeout(() => {
-      statusText.textContent = prev;
-    }, 1800);
+    setTimeout(() => { statusText.textContent = prev; }, 1800);
   });
 
-  /* Wire Table Explorer Tabs, Search (debounced), and Row Limit */
-  tableTabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tableTabBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeTable = btn.dataset.table;
-      tableSearch.value = "";
-      loadExplorer();
-    });
-  });
+  /* Table Explorer Controls */
+  tableTabBtns.forEach((btn) => btn.addEventListener("click", () => {
+    tableTabBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTable = btn.dataset.table;
+    tableSearch.value = "";
+    loadExplorer();
+  }));
 
   let searchTimer = null;
   tableSearch.addEventListener("input", () => {
@@ -371,29 +380,25 @@ LIMIT 8;`,
   });
   rowLimit.addEventListener("change", loadExplorer);
 
-  /* Startup: Check MySQL Flask API Health, then load initial query & table */
+  /* Startup: Check Flask API Health */
   sqlEditor.value = queries[0].sql;
   fetch(`${API_BASE}/api/health`)
-    .then((res) => {
-      if (!res.ok) throw new Error("offline");
-      return res.json();
-    })
+    .then((res) => { if (!res.ok) throw new Error("offline"); return res.json(); })
     .then((data) => {
       if (data.status === "ok") {
         isLive = true;
         apiBadge.classList.remove("offline");
         apiBadge.classList.add("online");
-        const count = data.counts.crime_incidents.toLocaleString();
-        apiBadgeText.textContent = `Live MySQL 8.0 Connected • chicago_crime_db (${count} incidents ready)`;
+        apiBadgeText.textContent = `Live MySQL 8.0 Connected • chicago_crime_db (${data.counts.crime_incidents.toLocaleString()} incidents ready)`;
       }
     })
     .catch(() => {
       isLive = false;
       apiBadge.classList.add("offline");
-      apiBadgeText.textContent = "Static Snapshot Mode • Start `python dbms/app.py` for live MySQL 8.0 queries";
+      apiBadgeText.textContent = "Online Static Mode • Start `python dbms/app.py` locally for live MySQL 8.0 queries";
     })
     .finally(() => {
-      executeSql(0);
+      executeSql(queries[0]);
       loadExplorer();
     });
 });
