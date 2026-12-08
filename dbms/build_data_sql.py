@@ -1,10 +1,21 @@
+# =============================================================================
+# 1. IMPORTS & FILE PATHS
+# Uses pandas for data cleaning/transformation and pathlib for clean file paths.
+# RAW_DIR points to the 3 raw Chicago CSVs; OUT_SQL is the generated SQL script.
+# =============================================================================
 import pandas as pd
 from pathlib import Path
 
 RAW_DIR = Path(r"G:\COLAGE\sem 3\extra acd\project\DATA")
 OUT_SQL = Path(__file__).parent / "data.sql"
 
-# 1. Load raw CSVs (keep codes as strings so leading zeros are preserved)
+
+# =============================================================================
+# 2. EXTRACT: LOAD RAW CSV FILES & CLEAN HEADERS
+# Reads all 3 raw CSVs. Codes like IUCR, FBI Code, ZIP, and DISTRICT are loaded
+# as strings so leading zeros (e.g., '0486') are not lost. Strips trailing
+# spaces from column headers (like 'PER CAPITA INCOME ').
+# =============================================================================
 crimes = pd.read_csv(
     RAW_DIR / "crimes_2026.csv",
     dtype={"IUCR": str, "FBI Code": str, "Case Number": str}
@@ -15,12 +26,16 @@ police = pd.read_csv(
     dtype={"DISTRICT": str, "ZIP": str, "PHONE": str}
 )
 
-# Strip whitespace from all column headers
 crimes.columns = crimes.columns.str.strip()
 socio.columns = socio.columns.str.strip()
 police.columns = police.columns.str.strip()
 
-# --- TABLE 1: community_areas (77 rows) ---
+
+# =============================================================================
+# 3. TRANSFORM — TABLE 1: community_areas (77 rows)
+# Drops Row 77 ('CHICAGO' city-wide summary with NULL PK), casts float IDs
+# (1.0–77.0) to clean integers, and selects the 9 atomic census columns.
+# =============================================================================
 areas = socio.dropna(subset=["Community Area Number"]).copy()
 areas = pd.DataFrame({
     "community_area_id":    areas["Community Area Number"].astype(int),
@@ -34,7 +49,13 @@ areas = pd.DataFrame({
     "hardship_index":       areas["HARDSHIP INDEX"].astype(int),
 }).sort_values("community_area_id")
 
-# --- TABLE 2: police_districts (22 rows) ---
+
+# =============================================================================
+# 4. TRANSFORM — TABLE 2: police_districts (22 rows)
+# Converts DISTRICT to numeric with errors='coerce' so text rows ('Headquarters')
+# become NaN and get dropped. Fills missing ZIP/phone defaults, drops constant
+# CITY/STATE and composite LOCATION columns, and rounds GPS to 6 decimals.
+# =============================================================================
 dist_num = pd.to_numeric(police["DISTRICT"].str.strip(), errors="coerce")
 districts = police.loc[dist_num.notna()].copy()
 districts["district_id"] = dist_num.loc[dist_num.notna()].astype(int)
@@ -48,7 +69,12 @@ districts = pd.DataFrame({
     "longitude":     districts["LONGITUDE"].astype(float).round(6),
 }).sort_values("district_id")
 
-# --- TABLE 3: offense_types (BCNF split on IUCR) ---
+
+# =============================================================================
+# 5. TRANSFORM — TABLE 3: offense_types (326 rows — BCNF Split 1)
+# Resolves the transitive dependency (IUCR -> Primary Type, Description, FBI Code)
+# by extracting unique IUCR codes into their own lookup table.
+# =============================================================================
 crimes["IUCR"] = crimes["IUCR"].str.strip().str.upper()
 offenses = (
     crimes[["IUCR", "Primary Type", "Description", "FBI Code"]]
@@ -64,7 +90,13 @@ offenses = (
     .sort_values("iucr_code")
 )
 
-# --- TABLE 4: location_types (BCNF split on premise description) ---
+
+# =============================================================================
+# 6. TRANSFORM — TABLE 4: location_types (121 rows — BCNF Split 2)
+# Imputes 791 null premises as 'UNKNOWN', extracts unique premise strings into
+# a lookup table with integer surrogate PKs (1–121), and builds loc_map to
+# replace repeated text strings in crime_incidents with compact integer FKs.
+# =============================================================================
 crimes["Location Description"] = (
     crimes["Location Description"].fillna("UNKNOWN").str.strip().str.upper()
 )
@@ -75,7 +107,13 @@ locations = pd.DataFrame({
 })
 loc_map = dict(zip(locations["location_description"], locations["location_type_id"]))
 
-# --- TABLE 5: crime_incidents (Central Fact Table with 4 FKs) ---
+
+# =============================================================================
+# 7. TRANSFORM — TABLE 5: crime_incidents (175,649 rows — Central Fact Table)
+# Parses text dates into SQL DATETIME, drops rows missing mandatory fields or
+# GPS coordinates, enforces all 4 Foreign Keys (removing orphan areas/districts)
+# and CHECK bounds, deduplicates on incident_id, and maps location_type_id.
+# =============================================================================
 crimes["Date"] = pd.to_datetime(
     crimes["Date"], format="%m/%d/%Y %I:%M:%S %p", errors="coerce"
 )
@@ -88,7 +126,7 @@ crimes["district_id"] = crimes["District"].astype(int)
 crimes["ward"] = crimes["Ward"].fillna(0).astype(int)
 crimes["beat"] = crimes["Beat"].astype(int)
 
-# Enforce Foreign Keys & CHECK constraints before writing SQL
+# Pre-validate Foreign Keys & CHECK constraints so MySQL loads with 0 errors
 valid_areas = set(areas["community_area_id"])
 valid_dists = set(districts["district_id"])
 valid_iucrs = set(offenses["iucr_code"])
@@ -121,7 +159,13 @@ incidents = pd.DataFrame({
     "longitude":         crimes["Longitude"].astype(float).round(6),
 })
 
-# --- Write batched pure-SQL data.sql ---
+
+# =============================================================================
+# 8. SQL VALUE FORMATTER & PARENT-FIRST INSERTION ORDER
+# sql_val() safely formats Python values as SQL literals (escaping quotes and
+# backslashes). all_tables lists the 4 parent dimension tables BEFORE
+# crime_incidents so MySQL Foreign Key checks succeed during loading.
+# =============================================================================
 def sql_val(v):
     if pd.isna(v):
         return "NULL"
@@ -137,6 +181,13 @@ all_tables = [
     ("crime_incidents",  incidents),
 ]
 
+
+# =============================================================================
+# 9. LOAD PREP: GENERATE BATCHED PURE-SQL FILE (dbms/data.sql)
+# Writes multi-row INSERT statements in 1,000-row chunks wrapped in manual
+# transactions (SET autocommit = 0 / COMMIT) so MySQL 8.0 loads all 175k+
+# records in seconds instead of minutes.
+# =============================================================================
 with open(OUT_SQL, "w", encoding="utf-8") as f:
     f.write("USE chicago_crime_db;\n")
     f.write("SET autocommit = 0;\n\n")
